@@ -1,0 +1,405 @@
+---
+import CommandPalette from '@/components/CommandPalette.astro';
+import Footer from '@/components/Footer.astro';
+import ImageShowcase from '@/components/ImageShowcase.astro';
+import ProjectPixelArt from '@/components/ProjectPixelArt.astro';
+import TopAtmosphere from '@/components/TopAtmosphere.astro';
+import { profileByLang } from '@/data/profile';
+import type { Lang } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const profile = profileByLang[lang];
+
+const isEn = lang === 'en';
+const backHref = isEn ? '/#projects' : '/es/#projects';
+const canonicalPath = isEn ? '/projects/aura-series' : '/es/projects/aura-series';
+const altLangUrl = isEn ? '/es/projects/aura-series' : '/projects/aura-series';
+
+const copy = isEn
+  ? {
+      title: 'Aura Series API — Alvaro Capaceta',
+      description:
+        'Case study of the Aura Series backend API built at Luthor Solutions with NestJS and Neo4j.',
+      meta: 'private api · luthor solutions · nestjs + neo4j',
+      overviewLabel: 'overview',
+      overviewBody:
+        'backend api built at luthor solutions for the aura series ecosystem — a digital entertainment and streaming series community connected to premios aura (fco group), reaching an audience of 1.1m+ followers.',
+      previewLabel: 'product & event',
+      platformAlt: 'Aura Series web platform with search, categories, and recommendation engine',
+      platformCaption: 'aura series web platform — search, categories & recommendation engine',
+      galaAlt: 'Premios Aura live awards ceremony stage',
+      galaCaption: 'premios aura — annual streaming awards gala (fco group)',
+      architectureLabel: 'architecture',
+      architectureCaption: 'request flow across the nestjs gateway, neo4j recommendation graph, and modular services.',
+      diagramClients: 'web & mobile clients',
+      diagramApi: 'nestjs api',
+      diagramGraphTitle: 'neo4j graph',
+      diagramGraphSub: 'recommendations',
+      diagramAuthTitle: 'jwt / oauth',
+      diagramAuthSub: 'authentication',
+      diagramMailTitle: 'search & email',
+      diagramMailSub: 'transactional',
+      workLabel: 'key work',
+      bullets: [
+        'designed graph-based series recommendations in neo4j modeling viewer affinity, genres, and community activity.',
+        'built fast search endpoints and modular nestjs microservices for jwt/oauth authentication and transactional email.',
+        'tuned queries and response pipelines to improve api response performance by +15%.',
+      ],
+      stackLabel: 'stack',
+      stackLine: 'nestjs · neo4j · typescript · oauth · jwt · microservices',
+      privateNote: 'source code and production endpoints are private.',
+    }
+  : {
+      title: 'Aura Series API — Alvaro Capaceta',
+      description:
+        'Caso de estudio de la API backend de Aura Series construida en Luthor Solutions con NestJS y Neo4j.',
+      meta: 'api privada · luthor solutions · nestjs + neo4j',
+      overviewLabel: 'contexto',
+      overviewBody:
+        'api backend construida en luthor solutions para el ecosistema de aura series — una comunidad digital de entretenimiento y series en streaming ligada a premios aura (fco group), con un alcance de más de 1.1m de seguidores.',
+      previewLabel: 'producto y evento',
+      platformAlt: 'Plataforma web de Aura Series con búsqueda, categorías y motor de recomendaciones',
+      platformCaption: 'plataforma web de aura series — búsqueda, categorías y motor de recomendaciones',
+      galaAlt: 'Escenario en vivo de los Premios Aura',
+      galaCaption: 'premios aura — gala anual de series en streaming (fco group)',
+      architectureLabel: 'arquitectura',
+      architectureCaption: 'flujo entre clientes, la api en nestjs, el grafo de recomendaciones en neo4j y los servicios modulares.',
+      diagramClients: 'clientes web y móvil',
+      diagramApi: 'nestjs api',
+      diagramGraphTitle: 'grafo neo4j',
+      diagramGraphSub: 'recomendaciones',
+      diagramAuthTitle: 'jwt / oauth',
+      diagramAuthSub: 'autenticación',
+      diagramMailTitle: 'búsqueda y correo',
+      diagramMailSub: 'transaccional',
+      workLabel: 'qué construí',
+      bullets: [
+        'diseñé recomendaciones de series basadas en grafos con neo4j modelando afinidad de usuarios, géneros y actividad social.',
+        'construí endpoints de búsqueda rápida y microservicios modulares en nestjs para autenticación jwt/oauth y correo transaccional.',
+        'optimicé consultas y pipelines de respuesta logrando +15% de rendimiento en la api.',
+      ],
+      stackLabel: 'stack',
+      stackLine: 'nestjs · neo4j · typescript · oauth · jwt · microservices',
+      privateNote: 'el código fuente y los endpoints de producción son privados.',
+    };
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  altPath={altLangUrl}
+>
+  <TopAtmosphere />
+
+  <main class="mx-auto w-full max-w-[var(--max-width-reading)] px-5">
+    <nav class="flex items-center justify-between pt-12 pb-8 font-mono text-xs text-subtle">
+      <a href={backHref} class="no-underline-link transition-colors hover:text-foreground">
+        ← ingcapadev
+      </a>
+    </nav>
+
+    <header class="pb-8">
+      <div class="flex items-center gap-3">
+        <ProjectPixelArt name="graph" size={28} />
+        <h1
+          transition:name="page-heading"
+          class="text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.015em] text-foreground"
+        >
+          Aura Series API
+        </h1>
+      </div>
+      <p class="mt-2 font-mono text-xs text-subtle">
+        {copy.meta}
+      </p>
+    </header>
+
+    <div class="space-y-10 pb-10">
+      <section aria-labelledby="aura-overview">
+        <h2 id="aura-overview" class="mb-2.5 font-mono text-xs text-subtle">
+          {copy.overviewLabel}
+        </h2>
+        <p class="text-[0.95rem] leading-[1.8] text-muted">
+          {copy.overviewBody}
+        </p>
+      </section>
+
+      <section aria-labelledby="aura-architecture">
+        <h2 id="aura-architecture" class="mb-3 font-mono text-xs text-subtle">
+          {copy.architectureLabel}
+        </h2>
+
+        <figure class="rounded-md border border-border bg-surface/35 p-4">
+          <svg
+            viewBox="0 0 600 226"
+            class="h-auto w-full"
+            role="img"
+            aria-label={copy.architectureCaption}
+          >
+            <defs>
+              <marker
+                id="aura-arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--fg-subtle)"></path>
+              </marker>
+            </defs>
+
+            <!-- Clients box -->
+            <rect
+              x="16"
+              y="84"
+              width="148"
+              height="56"
+              rx="6"
+              fill="var(--surface)"
+              stroke="var(--line-strong)"
+              stroke-width="1"
+            ></rect>
+            <text
+              x="90"
+              y="116"
+              text-anchor="middle"
+              fill="var(--fg)"
+              font-family="var(--font-mono)"
+              font-size="11"
+            >
+              {copy.diagramClients}
+            </text>
+
+            <!-- Arrow Clients -> NestJS -->
+            <line
+              x1="164"
+              y1="112"
+              x2="210"
+              y2="112"
+              stroke="var(--fg-subtle)"
+              stroke-width="1.2"
+              marker-end="url(#aura-arrow)"
+            ></line>
+
+            <!-- NestJS API box (accent bordered) -->
+            <rect
+              x="216"
+              y="76"
+              width="136"
+              height="72"
+              rx="6"
+              fill="var(--accent-soft)"
+              stroke="var(--accent)"
+              stroke-width="1.2"
+            ></rect>
+            <text
+              x="284"
+              y="108"
+              text-anchor="middle"
+              fill="var(--fg)"
+              font-family="var(--font-mono)"
+              font-size="12"
+              font-weight="500"
+            >
+              {copy.diagramApi}
+            </text>
+            <text
+              x="284"
+              y="126"
+              text-anchor="middle"
+              fill="var(--fg-muted)"
+              font-family="var(--font-mono)"
+              font-size="10"
+            >
+              rest · modules
+            </text>
+
+            <!-- Branching arrows NestJS -> 3 services -->
+            <path
+              d="M 352 96 C 378 96, 382 44, 410 44"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-width="1.2"
+              marker-end="url(#aura-arrow)"
+            ></path>
+            <line
+              x1="352"
+              y1="112"
+              x2="410"
+              y2="112"
+              stroke="var(--fg-subtle)"
+              stroke-width="1.2"
+              marker-end="url(#aura-arrow)"
+            ></line>
+            <path
+              d="M 352 128 C 378 128, 382 180, 410 180"
+              fill="none"
+              stroke="var(--fg-subtle)"
+              stroke-width="1.2"
+              marker-end="url(#aura-arrow)"
+            ></path>
+
+            <!-- Service 1: Neo4j Graph -->
+            <rect
+              x="416"
+              y="18"
+              width="168"
+              height="52"
+              rx="6"
+              fill="var(--surface)"
+              stroke="var(--accent)"
+              stroke-width="1"
+            ></rect>
+            <text
+              x="500"
+              y="41"
+              text-anchor="middle"
+              fill="var(--fg)"
+              font-family="var(--font-mono)"
+              font-size="11"
+            >
+              {copy.diagramGraphTitle}
+            </text>
+            <text
+              x="500"
+              y="57"
+              text-anchor="middle"
+              fill="var(--fg-subtle)"
+              font-family="var(--font-mono)"
+              font-size="10"
+            >
+              {copy.diagramGraphSub}
+            </text>
+
+            <!-- Service 2: JWT / OAuth -->
+            <rect
+              x="416"
+              y="86"
+              width="168"
+              height="52"
+              rx="6"
+              fill="var(--surface)"
+              stroke="var(--line-strong)"
+              stroke-width="1"
+            ></rect>
+            <text
+              x="500"
+              y="109"
+              text-anchor="middle"
+              fill="var(--fg)"
+              font-family="var(--font-mono)"
+              font-size="11"
+            >
+              {copy.diagramAuthTitle}
+            </text>
+            <text
+              x="500"
+              y="125"
+              text-anchor="middle"
+              fill="var(--fg-subtle)"
+              font-family="var(--font-mono)"
+              font-size="10"
+            >
+              {copy.diagramAuthSub}
+            </text>
+
+            <!-- Service 3: Search & Transactional Email -->
+            <rect
+              x="416"
+              y="154"
+              width="168"
+              height="52"
+              rx="6"
+              fill="var(--surface)"
+              stroke="var(--line-strong)"
+              stroke-width="1"
+            ></rect>
+            <text
+              x="500"
+              y="177"
+              text-anchor="middle"
+              fill="var(--fg)"
+              font-family="var(--font-mono)"
+              font-size="11"
+            >
+              {copy.diagramMailTitle}
+            </text>
+            <text
+              x="500"
+              y="193"
+              text-anchor="middle"
+              fill="var(--fg-subtle)"
+              font-family="var(--font-mono)"
+              font-size="10"
+            >
+              {copy.diagramMailSub}
+            </text>
+          </svg>
+        </figure>
+      </section>
+
+      <section aria-labelledby="aura-work">
+        <h2 id="aura-work" class="mb-3 font-mono text-xs text-subtle">
+          {copy.workLabel}
+        </h2>
+        <ul class="space-y-2.5 text-[0.93rem] leading-[1.7] text-muted">
+          {
+            copy.bullets.map((bullet) => (
+              <li class="flex items-start gap-2.5">
+                <span aria-hidden="true" class="mt-[1px] shrink-0 text-subtle">
+                  ·
+                </span>
+                <span>{bullet}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="aura-preview">
+        <h2 id="aura-preview" class="mb-3 font-mono text-xs text-subtle">
+          {copy.previewLabel}
+        </h2>
+        <ImageShowcase
+          ariaLabel={copy.previewLabel}
+          slides={[
+            {
+              src: '/images/projects/aura-platform.webp',
+              alt: copy.platformAlt,
+              caption: copy.platformCaption,
+            },
+            {
+              src: '/images/projects/premios-aura.webp',
+              alt: copy.galaAlt,
+              caption: copy.galaCaption,
+            },
+          ]}
+        />
+      </section>
+
+      <section aria-labelledby="aura-stack" class="border-t border-border pt-6">
+        <h2 id="aura-stack" class="mb-2 font-mono text-xs text-subtle">
+          {copy.stackLabel}
+        </h2>
+        <p class="font-mono text-xs text-muted">
+          {copy.stackLine}
+        </p>
+        <p class="mt-4 font-mono text-[11px] text-subtle">
+          {copy.privateNote}
+        </p>
+      </section>
+    </div>
+
+    <Footer lang={lang} cvUrl={profile.links.cv} />
+  </main>
+
+  <CommandPalette profile={profile} lang={lang} altLangUrl={altLangUrl} />
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+import CommandPalette from '@/components/CommandPalette.astro';
+import Footer from '@/components/Footer.astro';
+import TopAtmosphere from '@/components/TopAtmosphere.astro';
+import { nowByLang, profileByLang } from '@/data/profile';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = profileByLang[lang];
+const now = nowByLang[lang];
+
+const homeUrl = lang === 'en' ? '/' : '/es/';
+const canonicalPath = lang === 'en' ? '/now' : '/es/now';
+const altLangUrl = lang === 'en' ? '/es/now' : '/now';
+---
+
+<BaseLayout
+  title={t('now.title')}
+  description={now.intro}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  altPath={altLangUrl}
+>
+  <TopAtmosphere />
+
+  <main class="mx-auto w-full max-w-[var(--max-width-reading)] px-5">
+    <nav class="flex items-center justify-between pt-12 pb-8 font-mono text-xs text-subtle">
+      <a href={homeUrl} class="no-underline-link transition-colors hover:text-foreground">
+        ← {t('now.back')}
+      </a>
+    </nav>
+
+    <header class="pb-8">
+      <h1
+        transition:name="page-heading"
+        class="text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.015em] text-foreground"
+      >
+        {t('now.heading')}
+      </h1>
+      <p class="mt-1.5 font-mono text-xs text-subtle">
+        {t('now.updated')} {now.updated} · {t('now.location')}
+      </p>
+      <p class="mt-4 text-[0.95rem] leading-[1.85] text-muted">
+        {
+          lang === 'en' ? (
+            <>
+              a quiet snapshot of what i am focused on right now, inspired by{' '}
+              <span class="whitespace-nowrap"><a href="https://nownownow.com/" target="_blank" rel="noreferrer" class="inline-pill text-foreground"><span>nownownow.com</span><span aria-hidden="true" class="text-[10px] text-subtle">↗</span></a>.</span>
+            </>
+          ) : (
+            <>
+              un vistazo tranquilo a lo que estoy enfocado ahora mismo, inspirado en{' '}
+              <span class="whitespace-nowrap"><a href="https://nownownow.com/" target="_blank" rel="noreferrer" class="inline-pill text-foreground"><span>nownownow.com</span><span aria-hidden="true" class="text-[10px] text-subtle">↗</span></a>.</span>
+            </>
+          )
+        }
+      </p>
+    </header>
+
+    <section aria-label={t('now.heading')} class="pb-10">
+      <div class="divide-y divide-border border-y border-border">
+        {
+          now.groups.map((group) => (
+            <div class="flex flex-col gap-2 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+              <h2 class="shrink-0 font-mono text-xs text-subtle sm:w-28">{group.label}</h2>
+              <ul class="min-w-0 flex-1 space-y-1.5 text-[0.92rem] leading-[1.6] text-foreground">
+                {group.items.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span aria-hidden="true" class="mt-[1px] shrink-0 text-subtle">
+                      ·
+                    </span>
+                    <span class="text-muted">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <Footer lang={lang} cvUrl={profile.links.cv} />
+  </main>
+
+  <CommandPalette profile={profile} lang={lang} altLangUrl={altLangUrl} />
+</BaseLayout>

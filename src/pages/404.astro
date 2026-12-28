@@ -1,0 +1,622 @@
+---
+import TopAtmosphere from '@/components/TopAtmosphere.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Alvaro Capaceta"
+  description="this path wandered off the map."
+  lang="en"
+  canonicalPath="/404"
+  altPath="/es/"
+>
+  <TopAtmosphere />
+
+  <main class="mx-auto flex min-h-[82svh] w-full max-w-[var(--max-width-reading)] flex-col justify-center px-5 py-12">
+    <div
+      id="arena-404"
+      data-state="idle"
+      role="button"
+      tabindex="0"
+      aria-label="Click or press Space to battle the 404 goblin"
+      class="arena-frame group rounded-lg border border-border bg-surface/35 px-4 py-6 cursor-pointer select-none transition-colors duration-150 hover:border-border-strong hover:bg-surface/50"
+    >
+      <svg
+        viewBox="0 0 120 44"
+        fill="none"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+        class="mx-auto block w-full max-w-[440px] pixel-art overflow-visible"
+      >
+        <!-- Ground line: warm earth/stone pixels + tiny grass tufts -->
+        <g class="arena-ground">
+          <rect x="6" y="37" width="108" height="1" fill="#4f483d" />
+          <rect x="10" y="38" width="100" height="1" fill="#3a352d" />
+          <rect x="18" y="39" width="22" height="1" fill="#2e2a23" />
+          <rect x="52" y="39" width="18" height="1" fill="#2e2a23" />
+          <rect x="82" y="39" width="20" height="1" fill="#2e2a23" />
+          <!-- Pebbles -->
+          <rect x="15" y="36" width="2" height="1" fill="#6b6254" />
+          <rect x="56" y="36" width="2" height="1" fill="#5e5548" />
+          <rect x="98" y="36" width="2" height="1" fill="#6b6254" />
+          <!-- Tiny grass tufts -->
+          <rect x="11" y="35" width="1" height="2" fill="#4f7f5c" />
+          <rect x="12" y="36" width="1" height="1" fill="#6ab07f" />
+          <rect x="48" y="36" width="1" height="1" fill="#4f7f5c" />
+          <rect x="49" y="35" width="1" height="2" fill="#6ab07f" />
+          <rect x="106" y="35" width="1" height="2" fill="#4f7f5c" />
+          <rect x="107" y="36" width="1" height="1" fill="#6ab07f" />
+        </g>
+
+        <!-- Ambient & strike sparks (center) -->
+        <g class="arena-sparks">
+          <rect x="54" y="21" width="1" height="1" fill="#e8a848" class="spark-a" />
+          <rect x="62" y="17" width="1" height="1" fill="#fef08a" class="spark-b" />
+          <rect x="59" y="29" width="1" height="1" fill="#6ab07f" class="spark-a" />
+        </g>
+
+        <!-- Chibi Green-Cloaked Traveler + gleaming pixel sword (left) -->
+        <g class="arena-traveler">
+          <!-- Shadow -->
+          <rect x="24" y="37" width="11" height="1" fill="#1d1a16" opacity="0.45" />
+
+          <!-- Rounded forest-green hood -->
+          <rect x="26" y="20" width="6" height="1" fill="#1d241f" />
+          <rect x="25" y="21" width="1" height="1" fill="#1d241f" />
+          <rect x="26" y="21" width="2" height="1" fill="#689f76" />
+          <rect x="28" y="21" width="4" height="1" fill="#4f7f5c" />
+          <rect x="32" y="21" width="1" height="1" fill="#1d241f" />
+
+          <rect x="24" y="22" width="1" height="2" fill="#1d241f" />
+          <rect x="25" y="22" width="2" height="1" fill="#689f76" />
+          <rect x="27" y="22" width="5" height="1" fill="#4f7f5c" />
+          <rect x="32" y="22" width="1" height="1" fill="#3a6346" />
+          <rect x="33" y="22" width="1" height="4" fill="#1d241f" />
+
+          <!-- Hood sides + brown hair -->
+          <rect x="25" y="23" width="1" height="3" fill="#4f7f5c" />
+          <rect x="26" y="23" width="1" height="1" fill="#3a6346" />
+          <rect x="27" y="23" width="5" height="1" fill="#5c3a23" />
+          <rect x="32" y="23" width="1" height="1" fill="#3a6346" />
+
+          <!-- Warm peach face + crisp eyes -->
+          <rect x="24" y="24" width="1" height="3" fill="#1d241f" />
+          <rect x="26" y="24" width="1" height="2" fill="#5c3a23" />
+          <rect x="27" y="24" width="5" height="3" fill="#f0c9a0" />
+          <rect x="32" y="24" width="1" height="2" fill="#4a2e1b" />
+          <rect x="28" y="25" width="1" height="1" fill="#1c1a17" />
+          <rect x="31" y="25" width="1" height="1" fill="#1c1a17" />
+          <rect x="27" y="26" width="1" height="1" fill="#e2ae86" />
+          <rect x="31" y="26" width="1" height="1" fill="#e2ae86" />
+
+          <!-- Forest-green cloak + leather tunic -->
+          <rect x="23" y="27" width="1" height="5" fill="#1d241f" />
+          <rect x="24" y="27" width="2" height="1" fill="#689f76" />
+          <rect x="26" y="27" width="6" height="1" fill="#4f7f5c" />
+          <rect x="32" y="27" width="1" height="1" fill="#3a6346" />
+          <rect x="33" y="27" width="1" height="1" fill="#1d241f" />
+
+          <rect x="24" y="28" width="3" height="1" fill="#4f7f5c" />
+          <rect x="27" y="28" width="4" height="1" fill="#6b5344" />
+          <rect x="31" y="28" width="2" height="1" fill="#4f7f5c" />
+          <rect x="33" y="28" width="1" height="1" fill="#f0c9a0" />
+
+          <rect x="24" y="29" width="2" height="2" fill="#4f7f5c" />
+          <rect x="26" y="29" width="1" height="2" fill="#3a6346" />
+          <rect x="27" y="29" width="5" height="1" fill="#6b5344" />
+          <rect x="32" y="29" width="1" height="2" fill="#3a6346" />
+
+          <!-- Belt + gold buckle -->
+          <rect x="27" y="30" width="2" height="1" fill="#3f2b22" />
+          <rect x="29" y="30" width="1" height="1" fill="#d9a441" />
+          <rect x="30" y="30" width="2" height="1" fill="#3f2b22" />
+
+          <!-- Lower tunic & boots -->
+          <rect x="24" y="31" width="2" height="1" fill="#3a6346" />
+          <rect x="26" y="31" width="6" height="1" fill="#594336" />
+          <rect x="32" y="31" width="1" height="1" fill="#1d241f" />
+          <rect x="24" y="32" width="9" height="1" fill="#2d3b31" />
+
+          <rect x="26" y="33" width="2" height="2" fill="#4a3326" />
+          <rect x="26" y="35" width="3" height="1" fill="#302018" />
+          <rect x="30" y="33" width="2" height="2" fill="#4a3326" />
+          <rect x="30" y="35" width="3" height="1" fill="#302018" />
+
+          <!-- Gleaming pixel sword -->
+          <g class="arena-sword">
+            <!-- Hilt & crossguard -->
+            <rect x="34" y="28" width="1" height="1" fill="#5c3a23" />
+            <rect x="35" y="27" width="1" height="3" fill="#d9a441" />
+            <rect x="36" y="28" width="1" height="1" fill="#d9a441" />
+            <!-- Diagonal gleaming blade -->
+            <rect x="36" y="27" width="2" height="1" fill="#c9c2b4" />
+            <rect x="37" y="26" width="2" height="1" fill="#e8e2d5" />
+            <rect x="38" y="25" width="2" height="1" fill="#e8e2d5" />
+            <rect x="39" y="24" width="2" height="1" fill="#e8e2d5" />
+            <rect x="40" y="23" width="2" height="1" fill="#f7f3ea" />
+            <rect x="41" y="22" width="2" height="1" fill="#ffffff" />
+            <rect x="42" y="21" width="1" height="1" fill="#e8e2d5" />
+          </g>
+        </g>
+
+        <!-- Bright sword slash arc (flashes on strike) -->
+        <g class="arena-slash">
+          <rect x="52" y="15" width="4" height="1" fill="#fef08a" />
+          <rect x="56" y="16" width="4" height="1" fill="#f7f3ea" />
+          <rect x="59" y="17" width="4" height="2" fill="#ffffff" />
+          <rect x="61" y="19" width="4" height="2" fill="#f7f3ea" />
+          <rect x="62" y="21" width="4" height="3" fill="#ffffff" />
+          <rect x="61" y="24" width="4" height="2" fill="#fef08a" />
+          <rect x="59" y="26" width="4" height="2" fill="#e8a848" />
+          <rect x="56" y="28" width="3" height="1" fill="#e8a848" />
+          <!-- Burst pixels -->
+          <rect x="67" y="18" width="2" height="1" fill="#fef08a" />
+          <rect x="68" y="23" width="2" height="1" fill="#ffffff" />
+          <rect x="65" y="28" width="2" height="1" fill="#e8a848" />
+        </g>
+
+        <!-- Floating '-404' pixel damage indicator (pops upward on strike) -->
+        <g class="arena-dmg">
+          <!-- minus -->
+          <rect x="69" y="10" width="3" height="1" fill="#e05a3a" />
+          <!-- 4 -->
+          <rect x="74" y="8" width="1" height="3" fill="#e8a848" />
+          <rect x="75" y="10" width="2" height="1" fill="#e8a848" />
+          <rect x="76" y="8" width="1" height="5" fill="#e8a848" />
+          <!-- 0 -->
+          <rect x="79" y="8" width="3" height="1" fill="#fef08a" />
+          <rect x="79" y="9" width="1" height="3" fill="#fef08a" />
+          <rect x="81" y="9" width="1" height="3" fill="#fef08a" />
+          <rect x="79" y="12" width="3" height="1" fill="#fef08a" />
+          <!-- 4 -->
+          <rect x="84" y="8" width="1" height="3" fill="#e8a848" />
+          <rect x="85" y="10" width="2" height="1" fill="#e8a848" />
+          <rect x="86" y="8" width="1" height="5" fill="#e8a848" />
+        </g>
+
+        <!-- Dropped tilted 404 sign (left behind after goblin flees) -->
+        <g class="arena-dropped-sign" transform="rotate(14 91 34)">
+          <rect x="90" y="31" width="2" height="6" fill="#6b4726" />
+          <rect x="81" y="23" width="19" height="9" fill="#4a311b" />
+          <rect x="82" y="24" width="17" height="7" fill="#c8a575" />
+          <!-- 4 -->
+          <rect x="84" y="25" width="1" height="3" fill="#231f1a" />
+          <rect x="85" y="27" width="2" height="1" fill="#231f1a" />
+          <rect x="86" y="25" width="1" height="5" fill="#231f1a" />
+          <!-- 0 -->
+          <rect x="89" y="25" width="3" height="1" fill="#231f1a" />
+          <rect x="89" y="26" width="1" height="3" fill="#231f1a" />
+          <rect x="91" y="26" width="1" height="3" fill="#231f1a" />
+          <rect x="89" y="29" width="3" height="1" fill="#231f1a" />
+          <!-- 4 -->
+          <rect x="94" y="25" width="1" height="3" fill="#231f1a" />
+          <rect x="95" y="27" width="2" height="1" fill="#231f1a" />
+          <rect x="96" y="25" width="1" height="5" fill="#231f1a" />
+        </g>
+
+        <!-- Cheeky Pixel Goblin holding wooden 404 sign (right) -->
+        <g class="arena-goblin">
+          <!-- Shadow -->
+          <rect x="74" y="37" width="11" height="1" fill="#1d1a16" opacity="0.45" />
+
+          <!-- Wooden 404 Sign held in goblin's hand -->
+          <g class="goblin-sign">
+            <rect x="92" y="24" width="2" height="12" fill="#6b4726" />
+            <rect x="92" y="24" width="1" height="12" fill="#8c6239" />
+            <!-- Sign board -->
+            <rect x="83" y="15" width="19" height="9" fill="#4a311b" />
+            <rect x="84" y="16" width="17" height="7" fill="#c8a575" />
+            <rect x="84" y="16" width="17" height="1" fill="#d8b98c" />
+            <!-- Pixel '404' -->
+            <!-- 4 -->
+            <rect x="86" y="17" width="1" height="3" fill="#231f1a" />
+            <rect x="87" y="19" width="2" height="1" fill="#231f1a" />
+            <rect x="88" y="17" width="1" height="5" fill="#231f1a" />
+            <!-- 0 -->
+            <rect x="91" y="17" width="3" height="1" fill="#231f1a" />
+            <rect x="91" y="18" width="1" height="3" fill="#231f1a" />
+            <rect x="93" y="18" width="1" height="3" fill="#231f1a" />
+            <rect x="91" y="21" width="3" height="1" fill="#231f1a" />
+            <!-- 4 -->
+            <rect x="96" y="17" width="1" height="3" fill="#231f1a" />
+            <rect x="97" y="19" width="2" height="1" fill="#231f1a" />
+            <rect x="98" y="17" width="1" height="5" fill="#231f1a" />
+          </g>
+
+          <!-- Pointy goblin ears -->
+          <rect x="72" y="24" width="2" height="1" fill="#1d241f" />
+          <rect x="73" y="25" width="2" height="1" fill="#6c8c4a" />
+          <rect x="84" y="24" width="2" height="1" fill="#1d241f" />
+          <rect x="83" y="25" width="2" height="1" fill="#4e6934" />
+
+          <!-- Goblin head (moss-green) -->
+          <rect x="76" y="22" width="6" height="1" fill="#1d241f" />
+          <rect x="75" y="23" width="1" height="5" fill="#1d241f" />
+          <rect x="82" y="23" width="1" height="5" fill="#1d241f" />
+          <rect x="76" y="23" width="6" height="1" fill="#85a85c" />
+          <rect x="76" y="24" width="6" height="4" fill="#6c8c4a" />
+          <rect x="81" y="24" width="1" height="4" fill="#4e6934" />
+
+          <!-- Tiny red-amber eyes + cheeky tooth -->
+          <rect x="77" y="25" width="1" height="1" fill="#e05a3a" />
+          <rect x="80" y="25" width="1" height="1" fill="#fbbf24" />
+          <rect x="77" y="27" width="3" height="1" fill="#2b211a" />
+          <rect x="78" y="27" width="1" height="1" fill="#f0e6d2" />
+
+          <!-- Ragged brown tunic + outstretched arm gripping sign -->
+          <rect x="75" y="28" width="8" height="1" fill="#1d241f" />
+          <rect x="75" y="29" width="7" height="4" fill="#6b4b35" />
+          <rect x="81" y="29" width="1" height="4" fill="#4a3326" />
+          <rect x="76" y="31" width="5" height="1" fill="#3a261b" />
+          <!-- Arm & moss hand -->
+          <rect x="82" y="29" width="9" height="1" fill="#6c8c4a" />
+          <rect x="91" y="29" width="2" height="1" fill="#85a85c" />
+
+          <!-- Stubby legs & boots -->
+          <rect x="76" y="33" width="2" height="2" fill="#4e6934" />
+          <rect x="75" y="35" width="3" height="1" fill="#302018" />
+          <rect x="80" y="33" width="2" height="2" fill="#4e6934" />
+          <rect x="80" y="35" width="3" height="1" fill="#302018" />
+        </g>
+      </svg>
+
+      <div class="mt-4 flex items-center justify-between gap-3 font-mono text-[11px] text-subtle">
+        <span id="arena-status">a 404 goblin blocks the trail · click or press space</span>
+        <button
+          id="arena-rematch"
+          type="button"
+          class="hidden cursor-pointer rounded border border-border-strong bg-surface px-2 py-0.5 font-mono text-[11px] text-muted transition-colors hover:text-foreground"
+        >
+          rematch (r)
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-7">
+      <h1
+        transition:name="page-heading"
+        class="text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.015em] text-foreground"
+      >
+        404
+      </h1>
+      <p class="mt-2 text-[0.95rem] leading-[1.7] text-muted">
+        this path wandered off the map. click the arena or press <kbd>space</kbd> to clear the way.
+      </p>
+
+      <nav aria-label="404 navigation" class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-subtle">
+        <a href="/" class="no-underline-link transition-colors hover:text-foreground">
+          ← back home
+        </a>
+        <a href="/now" class="no-underline-link transition-colors hover:text-foreground">
+          visit /now
+        </a>
+        <a href="/es/" class="no-underline-link transition-colors hover:text-foreground">
+          en español
+        </a>
+      </nav>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  @keyframes traveler-breathe {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1px);
+    }
+  }
+
+  @keyframes sword-guard {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(-4deg);
+    }
+  }
+
+  @keyframes goblin-taunt {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(-1.5px, -2px);
+    }
+  }
+
+  @keyframes spark-shimmer {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes traveler-lunge {
+    0% {
+      transform: translateX(0);
+    }
+    35% {
+      transform: translateX(22px);
+    }
+    65% {
+      transform: translateX(20px);
+    }
+    100% {
+      transform: translateX(6px);
+    }
+  }
+
+  @keyframes sword-swing {
+    0% {
+      transform: rotate(-16deg);
+    }
+    40% {
+      transform: rotate(36deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes slash-flash {
+    0% {
+      opacity: 0;
+      transform: scale(0.75) translateX(-4px);
+    }
+    28% {
+      opacity: 1;
+      transform: scale(1.06) translateX(2px);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.12) translateX(5px);
+    }
+  }
+
+  @keyframes dmg-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    25% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    75% {
+      opacity: 1;
+      transform: translateY(-7px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes goblin-flee {
+    0% {
+      transform: translate(0, 0);
+      filter: brightness(1);
+      opacity: 1;
+    }
+    18% {
+      transform: translate(5px, -3px);
+      filter: brightness(2.2);
+      opacity: 1;
+    }
+    34% {
+      transform: translate(9px, 0);
+      filter: brightness(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(56px, -2px);
+      filter: brightness(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes dropped-sign-in {
+    0% {
+      opacity: 0;
+      transform: translateY(-4px) rotate(14deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) rotate(14deg);
+    }
+  }
+
+  #arena-404 .arena-traveler {
+    animation: traveler-breathe 2.2s ease-in-out infinite;
+  }
+
+  #arena-404 .arena-sword {
+    transform-origin: 35px 28px;
+    animation: sword-guard 2.2s ease-in-out infinite;
+  }
+
+  #arena-404 .arena-goblin {
+    animation: goblin-taunt 1.4s ease-in-out infinite;
+  }
+
+  #arena-404 .spark-a {
+    animation: spark-shimmer 2.1s ease-in-out infinite;
+  }
+
+  #arena-404 .spark-b {
+    animation: spark-shimmer 2.1s ease-in-out 1s infinite;
+  }
+
+  #arena-404 .arena-slash,
+  #arena-404 .arena-dmg,
+  #arena-404 .arena-dropped-sign {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #arena-404 .arena-slash {
+    transform-origin: 60px 22px;
+  }
+
+  #arena-404[data-state='attacking'] .arena-traveler {
+    animation: traveler-lunge 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  #arena-404[data-state='attacking'] .arena-sword {
+    animation: sword-swing 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  #arena-404[data-state='attacking'] .arena-slash {
+    animation: slash-flash 380ms ease-out 90ms forwards;
+  }
+
+  #arena-404[data-state='attacking'] .arena-dmg {
+    animation: dmg-pop 680ms ease-out 120ms forwards;
+  }
+
+  #arena-404[data-state='attacking'] .arena-goblin {
+    animation: goblin-flee 620ms ease-in 120ms forwards;
+  }
+
+  #arena-404[data-state='attacking'] .goblin-sign {
+    opacity: 0;
+    transition: opacity 80ms ease 140ms;
+  }
+
+  #arena-404[data-state='defeated'] .arena-traveler {
+    transform: translateX(6px);
+    animation: traveler-breathe 2.6s ease-in-out infinite;
+  }
+
+  #arena-404[data-state='defeated'] .arena-goblin {
+    opacity: 0;
+    animation: none;
+  }
+
+  #arena-404[data-state='defeated'] .arena-dropped-sign {
+    opacity: 1;
+    animation: dropped-sign-in 240ms ease-out forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #arena-404 .arena-traveler,
+    #arena-404 .arena-sword,
+    #arena-404 .arena-goblin,
+    #arena-404 .spark-a,
+    #arena-404 .spark-b,
+    #arena-404[data-state='attacking'] .arena-traveler,
+    #arena-404[data-state='attacking'] .arena-sword,
+    #arena-404[data-state='attacking'] .arena-slash,
+    #arena-404[data-state='attacking'] .arena-dmg,
+    #arena-404[data-state='attacking'] .arena-goblin,
+    #arena-404[data-state='defeated'] .arena-traveler,
+    #arena-404[data-state='defeated'] .arena-dropped-sign {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function initArena404() {
+    const arena = document.getElementById('arena-404');
+    const status = document.getElementById('arena-status');
+    const rematchBtn = document.getElementById('arena-rematch');
+    if (!arena || !status || !rematchBtn) return;
+
+    const w = window as unknown as {
+      __arena404Cleanup?: () => void;
+    };
+    if (w.__arena404Cleanup) {
+      w.__arena404Cleanup();
+    }
+
+    let attackTimer = 0;
+
+    function clearTimer() {
+      if (attackTimer) {
+        window.clearTimeout(attackTimer);
+        attackTimer = 0;
+      }
+    }
+
+    function strike() {
+      const state = arena!.dataset.state;
+      if (state !== 'idle') return;
+
+      const reducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducedMotion) {
+        arena!.dataset.state = 'defeated';
+        status!.textContent = 'goblin defeated · the path is clear';
+        rematchBtn!.classList.remove('hidden');
+        return;
+      }
+
+      arena!.dataset.state = 'attacking';
+      status!.textContent = 'striking the 404 goblin…';
+
+      clearTimer();
+      attackTimer = window.setTimeout(() => {
+        arena!.dataset.state = 'defeated';
+        status!.textContent = 'goblin defeated · the path is clear';
+        rematchBtn!.classList.remove('hidden');
+        attackTimer = 0;
+      }, 640);
+    }
+
+    function reset(e?: Event) {
+      e?.stopPropagation();
+      clearTimer();
+      arena!.dataset.state = 'idle';
+      status!.textContent = 'a 404 goblin blocks the trail · click or press space';
+      rematchBtn!.classList.add('hidden');
+    }
+
+    const onArenaClick = () => strike();
+    const onRematchClick = (e: MouseEvent) => reset(e);
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+      if (e.code === 'Space') {
+        e.preventDefault();
+        strike();
+      } else if (e.key === 'r' || e.key === 'R') {
+        if (arena!.dataset.state === 'defeated') {
+          e.preventDefault();
+          reset();
+        }
+      } else if (e.key === 'Enter' && target === arena) {
+        e.preventDefault();
+        strike();
+      }
+    };
+
+    arena.addEventListener('click', onArenaClick);
+    rematchBtn.addEventListener('click', onRematchClick);
+    window.addEventListener('keydown', onKeyDown);
+
+    const cleanup = () => {
+      clearTimer();
+      arena.removeEventListener('click', onArenaClick);
+      rematchBtn.removeEventListener('click', onRematchClick);
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('astro:before-swap', cleanup);
+    };
+
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+    w.__arena404Cleanup = cleanup;
+  }
+
+  document.addEventListener('astro:page-load', initArena404);
+</script>
