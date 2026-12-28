@@ -9,7 +9,7 @@ export const defaultLang: Lang = 'en';
 
 export const ui = {
   en: {
-    'meta.title': 'Alvaro Capaceta — ingcapadev',
+    'meta.title': 'Alvaro Capaceta (ingcapadev) — Full-Stack & Agentic Dev',
     'meta.description':
       'Personal website of Alvaro Capaceta (INGCapaDev). Full-stack developer focused on backend, calm tools, and clear software.',
     'nav.intro': 'intro',
@@ -63,7 +63,7 @@ export const ui = {
     'shortcuts.close': 'esc to close',
   },
   es: {
-    'meta.title': 'Alvaro Capaceta — ingcapadev',
+    'meta.title': 'Alvaro Capaceta (ingcapadev) — Dev Full-Stack y Agéntico',
     'meta.description':
       'Sitio personal de Alvaro Capaceta (INGCapaDev). Desarrollador full-stack enfocado en backend, herramientas limpias y software claro.',
     'nav.intro': 'intro',
