@@ -1,0 +1,161 @@
+---
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  altPath?: string;
+}
+
+const { lang, altPath } = Astro.props;
+const altHref = altPath ?? (lang === 'en' ? '/es/' : '/');
+const altLangCode = lang === 'en' ? 'es' : 'en';
+const langLabel = lang === 'en' ? 'Switch to Spanish (l)' : 'Cambiar a inglés (l)';
+const themeLabel = lang === 'en' ? 'Switch theme (t)' : 'Cambiar tema (t)';
+---
+
+<div
+  transition:name="pixel-controls"
+  class="fixed top-3 right-3.5 z-30 flex items-center gap-1.5 sm:top-auto sm:right-5 sm:bottom-3"
+>
+  <a
+    href={altHref}
+    aria-label={langLabel}
+    title={langLabel}
+    class="lang-toggle-btn no-underline-link group flex h-8 items-center gap-1 rounded-md px-1.5 font-mono text-[10px] text-subtle transition-colors duration-200 hover:text-foreground active:scale-95"
+  >
+    <!-- Hand-crafted 16x16 Pixel-Art Globe -->
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 16 16"
+      fill="none"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+      class="pixel-globe pixel-art opacity-85"
+    >
+      <!-- Outer rim -->
+      <rect x="6" y="2" width="4" height="1" fill="#6d8c94" />
+      <rect x="4" y="3" width="2" height="1" fill="#6d8c94" />
+      <rect x="10" y="3" width="2" height="1" fill="#6d8c94" />
+      <rect x="3" y="4" width="1" height="2" fill="#6d8c94" />
+      <rect x="12" y="4" width="1" height="2" fill="#6d8c94" />
+      <rect x="2" y="6" width="1" height="4" fill="#6d8c94" />
+      <rect x="13" y="6" width="1" height="4" fill="#546f76" />
+      <rect x="3" y="10" width="1" height="2" fill="#546f76" />
+      <rect x="12" y="10" width="1" height="2" fill="#546f76" />
+      <rect x="4" y="12" width="2" height="1" fill="#546f76" />
+      <rect x="10" y="12" width="2" height="1" fill="#546f76" />
+      <rect x="6" y="13" width="4" height="1" fill="#546f76" />
+
+      <!-- Ocean fill -->
+      <rect x="6" y="3" width="4" height="1" fill="#577d87" />
+      <rect x="4" y="4" width="8" height="2" fill="#577d87" />
+      <rect x="3" y="6" width="10" height="4" fill="#4f747e" />
+      <rect x="4" y="10" width="8" height="2" fill="#476972" />
+      <rect x="6" y="12" width="4" height="1" fill="#3f5d66" />
+
+      <!-- Subtle top-left highlight -->
+      <g class="pixel-globe-glint">
+        <rect x="5" y="4" width="2" height="1" fill="#78a1ab" />
+        <rect x="4" y="5" width="1" height="2" fill="#78a1ab" />
+      </g>
+
+      <!-- West continent (warm sage green) -->
+      <rect x="5" y="4" width="2" height="1" fill="#6ab07f" />
+      <rect x="4" y="5" width="3" height="1" fill="#6ab07f" />
+      <rect x="4" y="6" width="2" height="1" fill="#5c9e70" />
+      <rect x="5" y="7" width="2" height="1" fill="#5c9e70" />
+      <rect x="6" y="8" width="2" height="2" fill="#4e8c61" />
+      <rect x="6" y="10" width="1" height="1" fill="#4e8c61" />
+
+      <!-- East continent (warm sage green) -->
+      <rect x="9" y="4" width="2" height="1" fill="#6ab07f" />
+      <rect x="9" y="5" width="3" height="1" fill="#6ab07f" />
+      <rect x="9" y="6" width="3" height="1" fill="#5c9e70" />
+      <rect x="10" y="7" width="2" height="1" fill="#5c9e70" />
+      <rect x="9" y="8" width="3" height="1" fill="#4e8c61" />
+      <rect x="9" y="9" width="2" height="1" fill="#4e8c61" />
+      <rect x="9" y="10" width="1" height="1" fill="#447a54" />
+    </svg>
+    <span class="leading-none">{altLangCode}</span>
+  </a>
+
+  <button
+    type="button"
+    data-toggle-theme
+    aria-label={themeLabel}
+    title={themeLabel}
+    class="theme-toggle-btn relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-subtle transition-transform duration-200 hover:scale-110 hover:text-foreground active:scale-95"
+  >
+    <!-- Pixel Moon + Star (shown in dark mode) -->
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 16 16"
+      fill="none"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+      class="theme-icon theme-icon-moon pixel-art"
+    >
+      <!-- Crescent moon body -->
+      <rect x="6" y="2" width="4" height="1" fill="#e8e2d5" />
+      <rect x="4" y="3" width="4" height="1" fill="#f5efe4" />
+      <rect x="8" y="3" width="1" height="1" fill="#cfc7b8" />
+      <rect x="3" y="4" width="4" height="1" fill="#f5efe4" />
+      <rect x="2" y="5" width="4" height="1" fill="#e8e2d5" />
+      <rect x="2" y="6" width="3" height="1" fill="#e8e2d5" />
+      <rect x="2" y="7" width="3" height="1" fill="#e8e2d5" />
+      <rect x="2" y="8" width="3" height="1" fill="#e8e2d5" />
+      <rect x="2" y="9" width="4" height="1" fill="#d9d1c2" />
+      <rect x="3" y="10" width="4" height="1" fill="#d9d1c2" />
+      <rect x="4" y="11" width="5" height="1" fill="#cfc7b8" />
+      <rect x="5" y="12" width="6" height="1" fill="#cfc7b8" />
+      <rect x="7" y="13" width="4" height="1" fill="#b8b0a0" />
+      <rect x="10" y="11" width="2" height="1" fill="#e8e2d5" />
+      <rect x="11" y="10" width="2" height="1" fill="#e8e2d5" />
+      <!-- Subtle moon highlight -->
+      <rect x="4" y="4" width="1" height="2" fill="#fffaf0" />
+      <!-- Twinkling amber pixel star -->
+      <g class="pixel-moon-star">
+        <rect x="12" y="3" width="1" height="1" fill="#e8a848" />
+        <rect x="11" y="4" width="1" height="1" fill="#e8a848" />
+        <rect x="12" y="4" width="1" height="1" fill="#f7e2a8" />
+        <rect x="13" y="4" width="1" height="1" fill="#e8a848" />
+        <rect x="12" y="5" width="1" height="1" fill="#e8a848" />
+      </g>
+    </svg>
+
+    <!-- Warm Golden Pixel Sun (shown in light mode) -->
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 16 16"
+      fill="none"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+      class="theme-icon theme-icon-sun pixel-art"
+    >
+      <!-- Cardinal rays -->
+      <rect x="7" y="1" width="2" height="2" fill="#d9822b" />
+      <rect x="7" y="13" width="2" height="2" fill="#d9822b" />
+      <rect x="1" y="7" width="2" height="2" fill="#d9822b" />
+      <rect x="13" y="7" width="2" height="2" fill="#d9822b" />
+      <!-- Diagonal rays -->
+      <g class="pixel-sun-rays">
+        <rect x="3" y="3" width="1" height="1" fill="#e8a848" />
+        <rect x="12" y="3" width="1" height="1" fill="#e8a848" />
+        <rect x="3" y="12" width="1" height="1" fill="#e8a848" />
+        <rect x="12" y="12" width="1" height="1" fill="#e8a848" />
+      </g>
+      <!-- Sun core -->
+      <rect x="6" y="4" width="4" height="1" fill="#e8a848" />
+      <rect x="5" y="5" width="6" height="1" fill="#f0b94b" />
+      <rect x="4" y="6" width="8" height="4" fill="#f0b94b" />
+      <rect x="5" y="10" width="6" height="1" fill="#e8a848" />
+      <rect x="6" y="11" width="4" height="1" fill="#d9822b" />
+      <!-- Warm bright highlight -->
+      <rect x="6" y="6" width="3" height="2" fill="#fae29c" />
+      <rect x="6" y="8" width="2" height="1" fill="#fae29c" />
+    </svg>
+  </button>
+</div>

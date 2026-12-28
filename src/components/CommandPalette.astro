@@ -1,0 +1,291 @@
+---
+import type { ProfileContent } from '@/data/profile';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  profile: ProfileContent;
+  lang: Lang;
+  altLangUrl?: string;
+}
+
+const { profile, lang, altLangUrl: altLangUrlProp } = Astro.props;
+const t = useTranslations(lang);
+const altLangUrl = altLangUrlProp ?? (lang === 'en' ? '/es/' : '/');
+const homeUrl = lang === 'en' ? '/' : '/es/';
+const nowUrl = lang === 'en' ? '/now' : '/es/now';
+
+const svg = (paths: string) =>
+  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+
+const ICONS = {
+  hash: svg('<line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/>'),
+  theme: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+  globe: svg('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
+  mail: svg('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+  clock: svg('<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>'),
+  link: svg('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'),
+};
+
+const commands = [
+  // Navigate
+  { id: 'sec-intro', section: t('palette.sections'), title: t('nav.intro'), hotkey: '1', icon: ICONS.hash, action: 'scroll:#intro' },
+  { id: 'sec-work', section: t('palette.sections'), title: t('nav.work'), hotkey: '2', icon: ICONS.hash, action: 'scroll:#work' },
+  { id: 'sec-activity', section: t('palette.sections'), title: t('nav.activity'), hotkey: '3', icon: ICONS.hash, action: 'scroll:#activity' },
+  { id: 'sec-projects', section: t('palette.sections'), title: t('nav.projects'), hotkey: '4', icon: ICONS.hash, action: 'scroll:#projects' },
+  { id: 'sec-writing', section: t('palette.sections'), title: t('nav.writing'), hotkey: '5', icon: ICONS.hash, action: 'scroll:#writing' },
+  { id: 'sec-now', section: t('palette.sections'), title: t('nav.now'), hotkey: 'n', icon: ICONS.clock, action: `nav:${nowUrl}` },
+  // Actions
+  { id: 'act-theme', section: t('palette.actions'), title: t('palette.toggleTheme'), hotkey: 't', icon: ICONS.theme, action: 'theme' },
+  { id: 'act-lang', section: t('palette.actions'), title: t('palette.switchLang'), hotkey: 'l', icon: ICONS.globe, action: `nav:${altLangUrl}` },
+  { id: 'act-email', section: t('palette.actions'), title: t('palette.copyEmail'), hotkey: 'c', icon: ICONS.mail, action: `copy:${profile.email}` },
+  // Links
+  { id: 'lnk-gh', section: t('palette.links'), title: 'GitHub (@ingcapadev)', hotkey: 'alt+g', icon: ICONS.link, action: `open:${profile.links.github}` },
+  { id: 'lnk-li', section: t('palette.links'), title: 'LinkedIn', hotkey: 'alt+i', icon: ICONS.link, action: `open:${profile.links.linkedin}` },
+  { id: 'lnk-cv', section: t('palette.links'), title: 'CV (cv.ingcapadev.com)', hotkey: 'alt+v', icon: ICONS.link, action: `open:${profile.links.cv}` },
+  { id: 'lnk-blog', section: t('palette.links'), title: 'Blog (blog.ingcapadev.com)', hotkey: 'alt+b', icon: ICONS.link, action: `open:${profile.links.blog}` },
+  { id: 'lnk-ai', section: t('palette.links'), title: 'AI Workflow (ai.ingcapadev.com)', hotkey: 'alt+a', icon: ICONS.link, action: `open:${profile.links.ai}` },
+  { id: 'lnk-wallet', section: t('palette.links'), title: 'Capa Wallet (wallet.ingcapadev.com)', hotkey: 'alt+w', icon: ICONS.link, action: `open:${profile.links.wallet}` },
+];
+---
+
+<div
+  id="hotkeypad"
+  data-info={JSON.stringify(commands)}
+  data-placeholder={t('palette.placeholder')}
+  data-empty-message={t('palette.empty')}
+  data-copied-label={t('palette.copied')}
+  data-alt-lang={altLangUrl}
+  data-home-url={homeUrl}
+  data-now-url={nowUrl}
+  data-email={profile.email}
+>
+</div>
+
+<!-- Subtle copy toast -->
+<div
+  id="cmd-toast"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed right-5 bottom-20 z-50 translate-y-2 rounded border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs text-foreground opacity-0 transition-all duration-200"
+>
+  {t('palette.copied')}
+</div>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+  import HotKeyPad from 'hotkeypad';
+
+  interface CommandInfo {
+    id: string;
+    section: string;
+    title: string;
+    hotkey: string;
+    icon: string;
+    action: string;
+  }
+
+  interface GlobalState {
+    __toggleTheme?: (event?: MouseEvent) => void;
+    __hotkeypad?: HotKeyPad;
+    __kbHandler?: (e: KeyboardEvent) => void;
+    __hkpOpenHandler?: () => void;
+    __hkpCloseHandler?: () => void;
+    __toastTimer?: number;
+  }
+
+  function showToast(message: string) {
+    const toast = document.getElementById('cmd-toast');
+    if (!toast) return;
+    const w = window as unknown as GlobalState;
+    if (w.__toastTimer) clearTimeout(w.__toastTimer);
+    toast.textContent = message;
+    toast.classList.remove('opacity-0', 'translate-y-2');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    w.__toastTimer = window.setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-2');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 1800);
+  }
+
+  function setVimMode(mode: 'NORMAL' | 'CMD') {
+    document.querySelectorAll<HTMLElement>('[data-vim-mode]').forEach((el) => {
+      el.textContent = mode;
+    });
+  }
+
+  function initCommandPalette() {
+    const el = document.getElementById('hotkeypad');
+    if (!el) return;
+
+    const w = window as unknown as GlobalState;
+    const copiedLabel = el.dataset.copiedLabel || 'copied';
+    const altLangUrl = el.dataset.altLang || '/';
+    const homeUrl = el.dataset.homeUrl || '/';
+    const nowUrl = el.dataset.nowUrl || '/now';
+    const email = el.dataset.email || '';
+
+    function runAction(action: string) {
+      if (action === 'theme') {
+        w.__toggleTheme?.();
+        return;
+      }
+      if (action.startsWith('scroll:')) {
+        const hash = action.slice(7);
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          navigate(`${homeUrl}${hash}`);
+        }
+        return;
+      }
+      if (action.startsWith('nav:')) {
+        navigate(action.slice(4));
+        return;
+      }
+      if (action.startsWith('open:')) {
+        window.open(action.slice(5), '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (action.startsWith('copy:')) {
+        navigator.clipboard?.writeText(action.slice(5));
+        showToast(copiedLabel);
+      }
+    }
+
+    if (el.dataset.initialized !== 'true') {
+      el.dataset.initialized = 'true';
+      const emptyMessage = el.dataset.emptyMessage || 'no matching commands';
+      const hotkeypad = new HotKeyPad({ emptyMessage });
+
+      const raw = el.getAttribute('data-info') ?? '[]';
+      const parsed: CommandInfo[] = JSON.parse(raw);
+
+      hotkeypad.setCommands(
+        parsed.map(({ id, title, icon, hotkey, section, action }) => ({
+          id,
+          title,
+          icon,
+          hotkey,
+          section,
+          handler: () => runAction(action),
+        }))
+      );
+
+      w.__hotkeypad = hotkeypad;
+    }
+
+    const isPaletteOpen = () => el.style.visibility === 'visible';
+    const openPalette = () => {
+      w.__hotkeypad?.open();
+    };
+
+    // Sync Neovim mode badge on hotkeypad open/close
+    if (w.__hkpOpenHandler) window.removeEventListener('hotkeypad:open', w.__hkpOpenHandler);
+    if (w.__hkpCloseHandler) window.removeEventListener('hotkeypad:close', w.__hkpCloseHandler);
+
+    w.__hkpOpenHandler = () => setVimMode('CMD');
+    w.__hkpCloseHandler = () => setVimMode('NORMAL');
+
+    window.addEventListener('hotkeypad:open', w.__hkpOpenHandler);
+    window.addEventListener('hotkeypad:close', w.__hkpCloseHandler);
+
+    // Wire page triggers
+    document.querySelectorAll<HTMLElement>('[data-open-palette], [data-open-shortcuts]').forEach((btn) => {
+      btn.onclick = () => openPalette();
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((link) => {
+      link.onclick = () => {
+        const addr = link.getAttribute('data-copy-email') || email;
+        if (addr) {
+          navigator.clipboard?.writeText(addr);
+          showToast(copiedLabel);
+        }
+      };
+    });
+
+    // Global keyboard handler (single-key shortcuts + real Vim motions)
+    if (w.__kbHandler) document.removeEventListener('keydown', w.__kbHandler);
+
+    let lastGTime = 0;
+
+    w.__kbHandler = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isPaletteOpen()) return;
+
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable) return;
+
+      const sectionMap: Record<string, string> = {
+        '1': '#intro',
+        '2': '#work',
+        '3': '#activity',
+        '4': '#projects',
+        '5': '#writing',
+      };
+
+      if (sectionMap[e.key]) {
+        e.preventDefault();
+        lastGTime = 0;
+        const hash = sectionMap[e.key];
+        const sectionEl = document.querySelector(hash);
+        if (sectionEl) {
+          sectionEl.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          navigate(`${homeUrl}${hash}`);
+        }
+        return;
+      }
+
+      if (e.key === 'g' && !e.shiftKey) {
+        const now = Date.now();
+        if (now - lastGTime <= 500) {
+          e.preventDefault();
+          lastGTime = 0;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          lastGTime = now;
+        }
+        return;
+      }
+
+      lastGTime = 0;
+
+      if (e.key === 'G' && e.shiftKey) {
+        e.preventDefault();
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+      } else if (e.key === 'j') {
+        e.preventDefault();
+        window.scrollBy({ top: 120, behavior: 'smooth' });
+      } else if (e.key === 'k') {
+        e.preventDefault();
+        window.scrollBy({ top: -120, behavior: 'smooth' });
+      } else if (e.key === ':' || e.key === '/') {
+        e.preventDefault();
+        openPalette();
+      } else if (e.key === 't') {
+        e.preventDefault();
+        w.__toggleTheme?.();
+      } else if (e.key === 'n') {
+        e.preventDefault();
+        navigate(nowUrl);
+      } else if (e.key === 'l') {
+        e.preventDefault();
+        navigate(altLangUrl);
+      } else if (e.key === 'c') {
+        e.preventDefault();
+        if (email) {
+          navigator.clipboard?.writeText(email);
+          showToast(copiedLabel);
+        }
+      }
+    };
+
+    document.addEventListener('keydown', w.__kbHandler);
+  }
+
+  document.addEventListener('astro:page-load', initCommandPalette);
+</script>

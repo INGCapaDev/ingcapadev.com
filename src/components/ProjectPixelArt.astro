@@ -1,0 +1,214 @@
+---
+import type { ProjectIconName } from '@/data/profile';
+
+interface Props {
+  name: ProjectIconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 22, class: className = '' } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 16 16"
+  fill="none"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  data-icon={name}
+  class:list={['project-pixel-art pixel-art shrink-0', className]}
+>
+  {
+    name === 'terminal' && (
+      <>
+        <!-- Outer bezel -->
+        <rect x="2" y="2" width="12" height="1" fill="#1d241f" />
+        <rect x="1" y="3" width="1" height="10" fill="#1d241f" />
+        <rect x="14" y="3" width="1" height="10" fill="#1d241f" />
+        <rect x="2" y="13" width="12" height="1" fill="#1d241f" />
+
+        <!-- Top window bar -->
+        <rect x="2" y="3" width="12" height="2" fill="#35312a" />
+        <rect x="3" y="3" width="1" height="1" fill="#c96f58" />
+        <rect x="5" y="3" width="1" height="1" fill="#e8a848" />
+        <rect x="7" y="3" width="1" height="1" fill="#6ab07f" />
+
+        <!-- Warm dark terminal screen -->
+        <rect x="2" y="5" width="12" height="8" fill="#1b1f1c" />
+        <rect x="2" y="5" width="12" height="1" fill="#252b26" />
+
+        <!-- Prompt chevron '>' -->
+        <rect x="4" y="7" width="1" height="1" fill="#6ab07f" />
+        <rect x="5" y="8" width="1" height="1" fill="#9ad8aa" />
+        <rect x="4" y="9" width="1" height="1" fill="#6ab07f" />
+
+        <!-- Blinking sage cursor block -->
+        <g class="ppa-cursor">
+          <rect x="7" y="7" width="2" height="3" fill="#6ab07f" />
+          <rect x="7" y="7" width="1" height="1" fill="#a8e0b7" />
+        </g>
+
+        <!-- Quiet second output line -->
+        <rect x="4" y="11" width="5" height="1" fill="#3d5c46" />
+        <rect x="10" y="11" width="2" height="1" fill="#2d4233" />
+      </>
+    )
+  }
+
+  {
+    name === 'wallet' && (
+      <>
+        <!-- Back card (warm slate) -->
+        <rect x="3" y="2" width="9" height="1" fill="#1d241f" />
+        <rect x="2" y="3" width="1" height="4" fill="#1d241f" />
+        <rect x="12" y="3" width="1" height="3" fill="#1d241f" />
+        <rect x="3" y="3" width="9" height="1" fill="#6c7880" />
+        <rect x="3" y="4" width="9" height="2" fill="#515c63" />
+
+        <!-- Middle card (terracotta) -->
+        <rect x="4" y="4" width="9" height="1" fill="#1d241f" />
+        <rect x="3" y="5" width="1" height="2" fill="#1d241f" />
+        <rect x="13" y="5" width="1" height="3" fill="#1d241f" />
+        <rect x="4" y="5" width="9" height="1" fill="#cf7861" />
+        <rect x="4" y="6" width="9" height="1" fill="#b55d47" />
+
+        <!-- Front card (warm gold) -->
+        <rect x="2" y="6" width="12" height="1" fill="#1d241f" />
+        <rect x="1" y="7" width="1" height="6" fill="#1d241f" />
+        <rect x="14" y="7" width="1" height="6" fill="#1d241f" />
+        <rect x="2" y="13" width="12" height="1" fill="#1d241f" />
+        <rect x="2" y="7" width="12" height="1" fill="#e8c468" />
+        <rect x="2" y="8" width="12" height="4" fill="#c9963b" />
+        <rect x="2" y="12" width="12" height="1" fill="#a37528" />
+
+        <!-- Card chip & digits -->
+        <rect x="4" y="9" width="2" height="2" fill="#f5efe4" />
+        <rect x="8" y="10" width="4" height="1" fill="#7d5233" />
+
+        <!-- Soft gleaming gold pixel shine -->
+        <g class="ppa-gleam">
+          <rect x="11" y="7" width="2" height="1" fill="#fef08a" />
+          <rect x="12" y="8" width="1" height="1" fill="#fff7d6" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'book' && (
+      <>
+        <!-- Warm brown leather cover -->
+        <rect x="2" y="4" width="5" height="1" fill="#1d241f" />
+        <rect x="9" y="4" width="5" height="1" fill="#1d241f" />
+        <rect x="7" y="5" width="2" height="1" fill="#1d241f" />
+        <rect x="1" y="5" width="1" height="8" fill="#1d241f" />
+        <rect x="14" y="5" width="1" height="8" fill="#1d241f" />
+        <rect x="2" y="13" width="12" height="1" fill="#1d241f" />
+
+        <rect x="2" y="12" width="12" height="1" fill="#6b4428" />
+        <rect x="7" y="12" width="2" height="1" fill="#4a2e1b" />
+
+        <!-- Open warm cream pages -->
+        <rect x="2" y="5" width="5" height="7" fill="#f0e6d2" />
+        <rect x="7" y="6" width="1" height="6" fill="#d4c6ab" />
+        <rect x="8" y="6" width="1" height="6" fill="#c7b799" />
+        <rect x="9" y="5" width="5" height="7" fill="#e8ddc7" />
+
+        <!-- Muted ink lines -->
+        <rect x="3" y="7" width="3" height="1" fill="#8c7f6e" />
+        <rect x="3" y="9" width="3" height="1" fill="#a79a88" />
+        <rect x="10" y="7" width="3" height="1" fill="#8c7f6e" />
+        <rect x="10" y="9" width="2" height="1" fill="#a79a88" />
+
+        <!-- Amber bookmark & softly pulsing spark -->
+        <rect x="11" y="11" width="1" height="3" fill="#d9a441" />
+        <rect x="11" y="14" width="1" height="1" fill="#b5832c" />
+        <g class="ppa-spark">
+          <rect x="11" y="2" width="1" height="1" fill="#fbbf24" />
+          <rect x="10" y="3" width="1" height="1" fill="#fef08a" />
+          <rect x="12" y="3" width="1" height="1" fill="#e8a848" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'cv' && (
+      <>
+        <!-- Paper outline -->
+        <rect x="3" y="1" width="7" height="1" fill="#1d241f" />
+        <rect x="10" y="2" width="1" height="1" fill="#1d241f" />
+        <rect x="11" y="3" width="1" height="1" fill="#1d241f" />
+        <rect x="2" y="2" width="1" height="12" fill="#1d241f" />
+        <rect x="12" y="4" width="1" height="10" fill="#1d241f" />
+        <rect x="3" y="14" width="9" height="1" fill="#1d241f" />
+
+        <!-- Crisp warm paper sheet -->
+        <rect x="3" y="2" width="7" height="12" fill="#f0e6d2" />
+        <rect x="10" y="4" width="2" height="10" fill="#e6dac2" />
+        <!-- Folded corner -->
+        <rect x="10" y="3" width="1" height="1" fill="#cfc1a7" />
+        <rect x="9" y="2" width="1" height="2" fill="#dcd0b8" />
+
+        <!-- Neat muted ink lines -->
+        <rect x="5" y="4" width="4" height="1" fill="#4a4339" />
+        <rect x="5" y="6" width="5" height="1" fill="#807566" />
+        <rect x="5" y="8" width="5" height="1" fill="#9a8e7d" />
+        <rect x="5" y="10" width="4" height="1" fill="#807566" />
+        <rect x="5" y="12" width="3" height="1" fill="#9a8e7d" />
+
+        <!-- Small sage-green stamp dot -->
+        <g class="ppa-stamp">
+          <rect x="9" y="11" width="2" height="2" fill="#4f7f5c" />
+          <rect x="9" y="11" width="1" height="1" fill="#8cc99e" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'graph' && (
+      <>
+        <!-- Interconnected pixel edges -->
+        <rect x="5" y="4" width="5" height="1" fill="#7f786c" />
+        <rect x="4" y="6" width="1" height="4" fill="#7f786c" />
+        <rect x="11" y="6" width="1" height="4" fill="#7f786c" />
+        <rect x="6" y="11" width="4" height="1" fill="#7f786c" />
+        <!-- Diagonal edge -->
+        <rect x="6" y="6" width="1" height="1" fill="#9a9183" />
+        <rect x="7" y="7" width="2" height="2" fill="#9a9183" />
+        <rect x="9" y="9" width="1" height="1" fill="#9a9183" />
+
+        <!-- Top-left node (sage green) -->
+        <g class="ppa-node-a">
+          <rect x="2" y="2" width="4" height="4" fill="#1d241f" />
+          <rect x="3" y="3" width="2" height="2" fill="#6ab07f" />
+          <rect x="3" y="3" width="1" height="1" fill="#a8e0b7" />
+        </g>
+
+        <!-- Top-right node (warm amber) -->
+        <g class="ppa-node-b">
+          <rect x="10" y="2" width="4" height="4" fill="#1d241f" />
+          <rect x="11" y="3" width="2" height="2" fill="#e8a848" />
+          <rect x="11" y="3" width="1" height="1" fill="#fef08a" />
+        </g>
+
+        <!-- Bottom-left node (warm amber) -->
+        <g class="ppa-node-b">
+          <rect x="2" y="10" width="4" height="4" fill="#1d241f" />
+          <rect x="3" y="11" width="2" height="2" fill="#d9a441" />
+          <rect x="3" y="11" width="1" height="1" fill="#f5d27a" />
+        </g>
+
+        <!-- Bottom-right node (sage green) -->
+        <g class="ppa-node-a">
+          <rect x="10" y="10" width="4" height="4" fill="#1d241f" />
+          <rect x="11" y="11" width="2" height="2" fill="#4f7f5c" />
+          <rect x="11" y="11" width="1" height="1" fill="#8cc99e" />
+        </g>
+      </>
+    )
+  }
+</svg>
