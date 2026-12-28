@@ -1,0 +1,188 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/geist-mono';
+import { ClientRouter } from 'astro:transitions';
+import type { Lang } from '@/i18n/ui';
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  canonicalPath?: string;
+  altPath?: string;
+}
+
+const { title, description, lang, canonicalPath, altPath: altPathProp } = Astro.props;
+const siteOrigin = Astro.site ?? Astro.url;
+const resolvedCanonicalPath = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = new URL(resolvedCanonicalPath, siteOrigin).toString();
+const altPath = altPathProp ?? (lang === 'en' ? '/es/' : '/');
+const altUrl = new URL(altPath, siteOrigin).toString();
+const defaultPath = lang === 'en' ? resolvedCanonicalPath : altPath;
+const defaultUrl = new URL(defaultPath, siteOrigin).toString();
+const ogImageUrl = new URL('/og/og-image.png', siteOrigin).toString();
+const ogLocale = lang === 'en' ? 'en_US' : 'es_MX';
+const ogAltLocale = lang === 'en' ? 'es_MX' : 'en_US';
+const ogImageAlt =
+  lang === 'en'
+    ? 'Alvaro Capaceta (ingcapadev) — full-stack & agentic developer in Mazatlán, MX'
+    : 'Alvaro Capaceta (ingcapadev) — desarrollador full-stack y agéntico en Mazatlán, MX';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://ingcapadev.com/#website',
+      url: 'https://ingcapadev.com/',
+      name: 'ingcapadev',
+      alternateName: 'Alvaro Capaceta',
+      inLanguage: ['en', 'es'],
+      publisher: { '@id': 'https://ingcapadev.com/#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://ingcapadev.com/#person',
+      name: 'Alvaro Capaceta',
+      alternateName: 'ingcapadev',
+      url: 'https://ingcapadev.com/',
+      email: 'mailto:ingcapadev@gmail.com',
+      jobTitle: 'Full-Stack & Agentic Software Engineer',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mazatlán',
+        addressRegion: 'Sinaloa',
+        addressCountry: 'MX',
+      },
+      worksFor: [
+        { '@type': 'Organization', name: 'PiSA Farmacéutica' },
+        { '@type': 'Organization', name: 'NutriFlex', url: 'https://app.nutriflex.fit' },
+      ],
+      sameAs: [
+        'https://github.com/ingcapadev',
+        'https://www.linkedin.com/in/ingcapadev/',
+        'https://blog.ingcapadev.com',
+        'https://cv.ingcapadev.com',
+        'https://ai.ingcapadev.com',
+        'https://wallet.ingcapadev.com',
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Alvaro Capaceta" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang === 'en' ? 'es' : 'en'} href={altUrl} />
+    <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="INGCapaDev Blog — RSS"
+      href="https://blog.ingcapadev.com/rss.xml"
+    />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Theme -->
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161512" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe4" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ingcapadev" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAltLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <ClientRouter />
+
+    <script is:inline>
+      (function () {
+        function applyTheme() {
+          const stored = localStorage.getItem('theme');
+          const prefersLight =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches;
+          const theme = stored || (prefersLight ? 'light' : 'dark');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.dataset.theme = theme;
+        }
+
+        function toggleTheme() {
+          const switchTheme = () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            const next = isDark ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+          };
+
+          const reduceMotion =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (!document.startViewTransition || reduceMotion) {
+            switchTheme();
+            return;
+          }
+
+          document.documentElement.classList.add('theme-transition');
+          const transition = document.startViewTransition(switchTheme);
+          transition.finished.finally(() => {
+            document.documentElement.classList.remove('theme-transition');
+          });
+        }
+
+        window.__toggleTheme = toggleTheme;
+        if (!window.__themeClickBound) {
+          window.__themeClickBound = true;
+          document.addEventListener('click', (e) => {
+            if (e.target instanceof Element && e.target.closest('[data-toggle-theme]')) {
+              toggleTheme();
+            }
+          });
+        }
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
+      })();
+    </script>
+  </head>
+  <body class="selection:bg-foreground selection:text-background">
+    <slot />
+    <ThemeToggle lang={lang} altPath={altPath} />
+  </body>
+</html>
