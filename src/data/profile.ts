@@ -190,7 +190,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         icon: 'cv',
         live: true,
         url: 'https://cv.ingcapadev.com/',
-        source: 'https://github.com/INGCapaDev',
+        source: 'https://github.com/INGCapaDev/minimalist-resume',
         tags: ['Astro', 'Print CSS', 'Keyboard'],
       },
       {
@@ -328,7 +328,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         icon: 'cv',
         live: true,
         url: 'https://cv.ingcapadev.com/es',
-        source: 'https://github.com/INGCapaDev',
+        source: 'https://github.com/INGCapaDev/minimalist-resume',
         tags: ['Astro', 'Print CSS', 'Teclado'],
       },
       {
