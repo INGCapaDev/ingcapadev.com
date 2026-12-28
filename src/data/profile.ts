@@ -49,7 +49,6 @@ export interface ProfileContent {
   timezone: string;
   links: {
     github: string;
-    x: string;
     linkedin: string;
     cv: string;
     blog: string;
@@ -62,7 +61,6 @@ export interface ProfileContent {
 
 const SHARED_LINKS = {
   github: 'https://github.com/ingcapadev',
-  x: 'https://x.com/fta_capa',
   linkedin: 'https://www.linkedin.com/in/ingcapadev/',
   cv: 'https://cv.ingcapadev.com',
   blog: 'https://blog.ingcapadev.com',
@@ -81,14 +79,14 @@ export const profileByLang: Record<Lang, ProfileContent> = {
       {
         id: 'pisa',
         company: 'PiSA Farmacéutica',
-        via: 'through DaCodes',
+        via: 'DaCodes',
         role: 'Full-Stack Developer · Agentic Dev',
         period: 'Dec 2026 – now',
-        location: 'Guadalajara · remote',
+        location: 'remote',
         current: true,
         remote: true,
         summary:
-          'full-stack developer within the technology team at PiSA Farmacéutica, through DaCodes.',
+          'full-stack developer within the technology team at PiSA Farmacéutica (DaCodes).',
         highlights: [
           'building full-stack web and data systems with agentic development workflows across React, Node.js, PostgreSQL, GCP, and BigQuery.',
         ],
@@ -99,7 +97,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         company: 'NutriFlex',
         role: 'Founding Frontend Tech Lead',
         period: 'Dec 2024 – now',
-        location: 'Berlin · remote',
+        location: 'remote',
         current: true,
         remote: true,
         url: 'https://app.nutriflex.fit',
@@ -119,7 +117,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         role: 'Lead Growth Software Engineer',
         roleHistory: 'Lead Growth Software Engineer (2025–2026) · Full-Stack Developer (2023–2025)',
         period: '2023 – 2026',
-        location: 'Guadalajara · remote',
+        location: 'remote',
         current: false,
         remote: true,
         summary:
@@ -136,7 +134,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         company: 'Luthor Solutions',
         role: 'Web Developer',
         period: '2023 – 2025',
-        location: 'Guadalajara · remote',
+        location: 'remote',
         current: false,
         remote: true,
         summary:
@@ -219,14 +217,14 @@ export const profileByLang: Record<Lang, ProfileContent> = {
       {
         id: 'pisa',
         company: 'PiSA Farmacéutica',
-        via: 'vía DaCodes',
+        via: 'DaCodes',
         role: 'Full-Stack Developer · Dev Agéntico',
         period: 'Dic 2026 – actual',
-        location: 'Guadalajara · remoto',
+        location: 'remoto',
         current: true,
         remote: true,
         summary:
-          'desarrollador full-stack en el equipo de tecnología de PiSA Farmacéutica, a través de DaCodes.',
+          'desarrollador full-stack en el equipo de tecnología de PiSA Farmacéutica (DaCodes).',
         highlights: [
           'construyendo sistemas web y de datos con flujos de desarrollo agéntico sobre React, Node.js, PostgreSQL, GCP y BigQuery.',
         ],
@@ -237,7 +235,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         company: 'NutriFlex',
         role: 'Founding Frontend Tech Lead',
         period: 'Dic 2024 – actual',
-        location: 'Berlín · remoto',
+        location: 'remoto',
         current: true,
         remote: true,
         url: 'https://app.nutriflex.fit',
@@ -257,7 +255,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         role: 'Lead Growth Software Engineer',
         roleHistory: 'Lead Growth Software Engineer (2025–2026) · Full-Stack Developer (2023–2025)',
         period: '2023 – 2026',
-        location: 'Guadalajara · remoto',
+        location: 'remoto',
         current: false,
         remote: true,
         summary:
@@ -274,7 +272,7 @@ export const profileByLang: Record<Lang, ProfileContent> = {
         company: 'Luthor Solutions',
         role: 'Web Developer',
         period: '2023 – 2025',
-        location: 'Guadalajara · remoto',
+        location: 'remoto',
         current: false,
         remote: true,
         summary:

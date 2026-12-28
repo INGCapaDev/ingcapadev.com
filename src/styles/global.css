@@ -54,19 +54,19 @@
 /* Dark: Kindle / warm sepia charcoal (default) */
 .dark {
   color-scheme: dark;
-  --bg: #161512;
-  --surface: #1e1c18;
-  --surface-hover: #28251f;
-  --fg: #e8e2d5;
-  --fg-muted: #a79f91;
-  --fg-subtle: #7f786c;
-  --line: rgb(232 226 213 / 0.09);
-  --line-strong: rgb(232 226 213 / 0.2);
+  --bg: #151413;
+  --surface: #1d1c1a;
+  --surface-hover: #272624;
+  --fg: #e7e4de;
+  --fg-muted: #a5a29a;
+  --fg-subtle: #7c7a73;
+  --line: rgb(231 228 222 / 0.09);
+  --line-strong: rgb(231 228 222 / 0.2);
   --accent: #6ab07f;
   --accent-soft: rgb(106 176 127 / 0.14);
 
   /* Heatmap: calm, smooth forest green on warm dark ink */
-  --heat-0: #211f1a;
+  --heat-0: #1f1e1c;
   --heat-1: #1f3426;
   --heat-2: #2d533a;
   --heat-3: #447c57;
@@ -237,19 +237,15 @@ html.theme-transition::view-transition-new(root) {
   margin-block: 0.1rem;
   border-radius: 5px;
   background-color: var(--surface);
-  border: 1px solid var(--line);
   font-size: 0.88em;
   line-height: 1.3;
   text-decoration: none;
   vertical-align: baseline;
-  transition:
-    background-color 110ms ease,
-    border-color 110ms ease;
+  transition: background-color 110ms ease;
 }
 
 .inline-pill:hover {
   background-color: var(--surface-hover);
-  border-color: var(--line-strong);
 }
 
 /* Clean work accordion */
@@ -387,7 +383,6 @@ details.work-row[open]::details-content {
   font-size: 11px;
   line-height: 1.25;
   background-color: var(--surface);
-  border: 1px solid var(--line);
   color: var(--fg-subtle);
 }
 
