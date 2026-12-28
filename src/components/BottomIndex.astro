@@ -185,22 +185,27 @@ const items = [
   </div>
 </nav>
 
-<!-- Mobile & Tablet Minimalist Popover Menu (< md) -->
+<!-- Mobile & Tablet Minimalist Bottom Sheet (< md) -->
 <div
   id="rpg-nav-overlay"
   data-open="false"
   aria-hidden="true"
   role="dialog"
+  aria-modal="true"
   aria-label={fastTravelLabel}
-  class="fixed inset-0 z-[35] md:hidden"
+  class="fixed inset-0 z-[45] md:hidden"
 >
-  <div id="rpg-nav-backdrop" class="rpg-nav-backdrop absolute inset-0 bg-transparent"></div>
+  <div id="rpg-nav-backdrop" class="rpg-nav-backdrop absolute inset-0 bg-black/25 dark:bg-black/45"></div>
 
   <div
-    class="rpg-nav-sheet fixed bottom-16 left-1/2 w-44 rounded-lg border border-border bg-background/95 px-3.5 py-2.5 shadow-sm backdrop-blur-md"
+    id="rpg-nav-sheet"
+    class="rpg-nav-sheet fixed inset-x-0 bottom-0 mx-auto w-full max-w-[420px] rounded-t-2xl border-t border-border bg-background/98 px-6 pt-3 pb-[calc(1.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:border-x"
   >
+    <!-- Native bottom-sheet drag handle -->
+    <div aria-hidden="true" class="mx-auto mb-5 h-1 w-9 rounded-full bg-border-strong/75"></div>
+
     <nav aria-label={fastTravelLabel}>
-      <ul class="space-y-0.5">
+      <ul class="space-y-1">
         {
           items.map((item, i) => (
             <li>
@@ -210,24 +215,32 @@ const items = [
                 data-rpg-label={item.label}
                 data-active={i === 0 ? 'true' : 'false'}
                 style={`--rpg-idx: ${i};`}
-                class="rpg-nav-row no-underline-link flex items-center gap-2 py-1.5 font-mono text-xs text-subtle transition-colors hover:text-foreground data-[active=true]:text-foreground"
+                class="rpg-nav-row no-underline-link flex min-h-[44px] items-center gap-3 py-2 font-mono text-sm text-subtle transition-colors hover:text-foreground data-[active=true]:text-foreground"
               >
                 <span
                   aria-hidden="true"
-                  class="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center"
+                  class="relative flex h-4 w-4 shrink-0 items-center justify-center"
                 >
+                  <!-- Crisp pixel-art sword pointing at active section -->
                   <svg
-                    width="6"
-                    height="7"
-                    viewBox="0 0 6 7"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 14 14"
                     fill="none"
                     shape-rendering="crispEdges"
                     class="rpg-pointer pixel-art absolute"
                   >
-                    <rect x="0" y="0" width="1" height="7" fill="#e8a848" />
-                    <rect x="1" y="1" width="1" height="5" fill="#e8a848" />
-                    <rect x="2" y="2" width="2" height="3" fill="#e8a848" />
-                    <rect x="4" y="3" width="1" height="1" fill="#fef08a" />
+                    <!-- Pommel & leather hilt -->
+                    <rect x="1" y="6" width="1" height="2" fill="#d9a441" />
+                    <rect x="2" y="6" width="2" height="2" fill="#5c3a23" />
+                    <!-- Golden crossguard -->
+                    <rect x="4" y="4" width="1" height="6" fill="#d9a441" />
+                    <rect x="4" y="6" width="1" height="2" fill="#fef08a" />
+                    <!-- Steel blade + gleaming tip -->
+                    <rect x="5" y="6" width="6" height="1" fill="#e8e2d5" />
+                    <rect x="5" y="7" width="6" height="1" fill="#a79f91" />
+                    <rect x="11" y="6" width="2" height="2" fill="#e8e2d5" />
+                    <rect x="13" y="6" width="1" height="1" fill="#fef08a" />
                   </svg>
                   <span class="rpg-dot h-1 w-1 rounded-full bg-border-strong" />
                 </span>
@@ -239,24 +252,33 @@ const items = [
       </ul>
     </nav>
 
-    <div class="mt-2 flex items-center gap-2 border-t border-border pt-2 font-mono text-[11px] text-subtle">
-      <a
-        href={nowUrl}
+    <div class="mt-4 flex items-center justify-between border-t border-border pt-3.5 font-mono text-xs text-subtle">
+      <div class="flex items-center gap-2.5">
+        <a
+          href={nowUrl}
+          data-rpg-close
+          class="no-underline-link py-1 transition-colors hover:text-foreground"
+        >
+          {t('nav.now')}
+        </a>
+        <span aria-hidden="true" class="text-border-strong">·</span>
+        <a
+          href={cvUrl}
+          target="_blank"
+          rel="noreferrer"
+          data-rpg-close
+          class="no-underline-link py-1 transition-colors hover:text-foreground"
+        >
+          {t('nav.cv')} ↗
+        </a>
+      </div>
+      <button
+        type="button"
         data-rpg-close
-        class="no-underline-link transition-colors hover:text-foreground"
+        class="cursor-pointer py-1 text-subtle transition-colors hover:text-foreground"
       >
-        {t('nav.now')}
-      </a>
-      <span aria-hidden="true" class="text-border-strong">·</span>
-      <a
-        href={cvUrl}
-        target="_blank"
-        rel="noreferrer"
-        data-rpg-close
-        class="no-underline-link transition-colors hover:text-foreground"
-      >
-        {t('nav.cv')} ↗
-      </a>
+        {lang === 'en' ? 'close' : 'cerrar'}
+      </button>
     </div>
   </div>
 </div>
@@ -604,6 +626,22 @@ const items = [
       clickHandlers.push({ el: rpgBackdrop, fn: onBackdropClick });
     }
 
+    const rpgSheet = document.getElementById('rpg-nav-sheet');
+    let sheetStartY = 0;
+    const onSheetTouchStart = (e: TouchEvent) => {
+      sheetStartY = e.touches[0]?.clientY ?? 0;
+    };
+    const onSheetTouchEnd = (e: TouchEvent) => {
+      const endY = e.changedTouches[0]?.clientY ?? 0;
+      if (endY - sheetStartY > 45 && isRpgOpen) {
+        setRpgOpen(false);
+      }
+    };
+    if (rpgSheet) {
+      rpgSheet.addEventListener('touchstart', onSheetTouchStart, { passive: true });
+      rpgSheet.addEventListener('touchend', onSheetTouchEnd, { passive: true });
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isRpgOpen) {
         setRpgOpen(false);
@@ -639,6 +677,10 @@ const items = [
       if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
+      }
+      if (rpgSheet) {
+        rpgSheet.removeEventListener('touchstart', onSheetTouchStart);
+        rpgSheet.removeEventListener('touchend', onSheetTouchEnd);
       }
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
