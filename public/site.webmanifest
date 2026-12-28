@@ -4,8 +4,8 @@
   "description": "Personal website of Alvaro Capaceta (ingcapadev) — full-stack & agentic software engineer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#161512",
-  "theme_color": "#161512",
+  "background_color": "#151413",
+  "theme_color": "#151413",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
