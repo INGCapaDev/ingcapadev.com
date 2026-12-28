@@ -1,0 +1,73 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import type { WritingPost } from '@/lib/rss';
+
+interface Props {
+  posts: WritingPost[];
+  blogUrl: string;
+  lang: Lang;
+}
+
+const { posts, blogUrl, lang } = Astro.props;
+const t = useTranslations(lang);
+
+const grouped = posts.reduce<Array<{ year: number; items: WritingPost[] }>>((acc, post) => {
+  const existing = acc.find((g) => g.year === post.year);
+  if (existing) {
+    existing.items.push(post);
+  } else {
+    acc.push({ year: post.year, items: [post] });
+  }
+  return acc;
+}, []);
+---
+
+<section id="writing" data-section="writing" class="py-16">
+  <div class="mb-6 flex items-baseline justify-between gap-4">
+    <h2 class="text-[1.15rem] font-semibold tracking-[-0.01em] text-foreground">
+      {t('writing.heading')}
+    </h2>
+    <a href={blogUrl} target="_blank" rel="noreferrer" class="font-mono text-xs text-subtle">
+      blog.ingcapadev.com ↗
+    </a>
+  </div>
+
+  {
+    grouped.length > 0 ? (
+      <div class="space-y-6">
+        {grouped.map((group) => (
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-[56px_1fr] sm:gap-4">
+            <span class="font-mono text-xs text-subtle tabular-nums sm:pt-1">{group.year}</span>
+            <ul class="dim-siblings divide-y divide-border border-t border-border sm:border-t-0">
+              {group.items.map((post) => (
+                <li class="flex items-baseline justify-between gap-4 py-2.5 first:pt-0">
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-card="post"
+                    data-card-title={post.title}
+                    data-card-meta={`${post.monthLabel} ${post.year}`}
+                    class="text-[0.95rem] text-foreground"
+                  >
+                    {post.title}
+                  </a>
+                  <span class="shrink-0 font-mono text-xs text-subtle">{post.monthLabel}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="text-[0.92rem] text-muted">
+        {t('writing.empty')}{' '}
+        <a href={blogUrl} target="_blank" rel="noreferrer" class="text-foreground">
+          blog.ingcapadev.com
+        </a>
+        .
+      </p>
+    )
+  }
+</section>

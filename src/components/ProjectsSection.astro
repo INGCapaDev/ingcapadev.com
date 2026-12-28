@@ -1,0 +1,128 @@
+---
+import ProjectPixelArt from '@/components/ProjectPixelArt.astro';
+import type { ProjectEntry } from '@/data/profile';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  projects: ProjectEntry[];
+  lang: Lang;
+}
+
+const { projects, lang } = Astro.props;
+const t = useTranslations(lang);
+const hasOddCount = projects.length % 2 === 1;
+---
+
+<section id="projects" data-section="projects" class="py-14">
+  <h2 class="mb-5 text-[1.1rem] font-semibold tracking-[-0.01em] text-foreground">
+    {t('projects.heading')}
+  </h2>
+
+  <div class="dim-siblings grid grid-cols-1 gap-3 sm:grid-cols-2">
+    {
+      projects.map((project, index) => {
+        const isExternal = Boolean(project.url);
+        const primaryHref = project.url
+          ? project.url
+          : project.detailSlug
+            ? lang === 'en'
+              ? `/projects/${project.detailSlug}`
+              : `/es/projects/${project.detailSlug}`
+            : undefined;
+
+        return (
+          <article
+            class:list={[
+              'project-card group relative flex flex-col justify-between rounded-md border border-border/80 px-3.5 py-3 transition-colors duration-120 hover:border-border-strong hover:bg-surface/45',
+              hasOddCount && index === 0 && 'sm:col-span-2',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex min-w-0 items-center gap-2">
+                  <ProjectPixelArt name={project.icon} size={22} />
+                  <h3 class="truncate text-[0.94rem] font-medium text-foreground">
+                    {primaryHref ? (
+                      <a
+                        href={primaryHref}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noreferrer' : undefined}
+                        class="no-underline-link after:absolute after:inset-0 group-hover:underline"
+                      >
+                        {project.name}
+                      </a>
+                    ) : (
+                      project.name
+                    )}
+                  </h3>
+                  {project.live && <span class="live-dot shrink-0" title={t('projects.live')} />}
+                </div>
+
+                <div class="flex shrink-0 items-center gap-2 font-mono text-[11px] text-subtle">
+                  {project.source && (
+                    <a
+                      href={project.source}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${t('projects.source')} — ${project.name}`}
+                      title={`GitHub · ${project.name}`}
+                      class="no-underline-link relative z-10 inline-flex h-5 w-5 items-center justify-center rounded text-subtle transition-all duration-150 hover:-translate-y-0.5 hover:scale-115 hover:text-foreground"
+                    >
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 16 16"
+                        fill="currentColor"
+                        shape-rendering="crispEdges"
+                        aria-hidden="true"
+                        class="pixel-art"
+                      >
+                        <!-- Pixel-art GitHub Octocat silhouette -->
+                        <rect x="3" y="2" width="2" height="2" />
+                        <rect x="11" y="2" width="2" height="2" />
+                        <rect x="5" y="3" width="6" height="1" />
+                        <rect x="3" y="4" width="10" height="2" />
+                        <rect x="2" y="6" width="12" height="3" />
+                        <rect x="3" y="9" width="10" height="2" />
+                        <rect x="5" y="11" width="6" height="1" />
+                        <!-- Tiny tentacle/tail & feet -->
+                        <rect x="2" y="10" width="2" height="1" />
+                        <rect x="3" y="11" width="2" height="1" />
+                        <rect x="5" y="12" width="2" height="2" />
+                        <rect x="9" y="12" width="2" height="2" />
+                      </svg>
+                    </a>
+                  )}
+                  {isExternal ? (
+                    <span
+                      aria-hidden="true"
+                      class="transition-colors group-hover:text-foreground"
+                    >
+                      ↗
+                    </span>
+                  ) : (
+                    project.detailSlug && (
+                      <span
+                        aria-hidden="true"
+                        class="transition-colors group-hover:text-foreground"
+                      >
+                        {t('projects.case')} →
+                      </span>
+                    )
+                  )}
+                </div>
+              </div>
+
+              <p class="mt-2 text-[0.86rem] leading-[1.55] text-muted">{project.description}</p>
+            </div>
+
+            <p class="mt-2.5 truncate font-mono text-[11px] text-subtle">
+              {project.tags.slice(0, 3).map((tag) => tag.toLowerCase()).join(' · ')}
+            </p>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

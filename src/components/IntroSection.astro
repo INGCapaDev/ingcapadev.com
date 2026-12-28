@@ -1,0 +1,168 @@
+---
+import type { ProfileContent } from '@/data/profile';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import PixelIcons from './PixelIcons.astro';
+import PixelCompanion from './PixelCompanion.astro';
+
+interface Props {
+  profile: ProfileContent;
+  lang: Lang;
+}
+
+const { profile, lang } = Astro.props;
+const t = useTranslations(lang);
+const nowUrl = lang === 'en' ? '/now' : '/es/now';
+---
+
+<section
+  id="intro"
+  data-section="intro"
+  class="flex min-h-[78svh] flex-col justify-center pt-16 pb-12"
+>
+  <header class="mb-6 flex items-center justify-between gap-4">
+    <div>
+      <h1
+        transition:name="page-heading"
+        class="text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.015em] text-foreground"
+      >
+        {profile.name}
+      </h1>
+      <p class="mt-1.5 flex items-center gap-1.5 font-mono text-xs text-subtle">
+        <PixelIcons name="pin" size={12} class="text-amber-700/80 dark:text-amber-400/80" />
+        <span>{t('intro.location')}</span>
+        <span aria-hidden="true">·</span>
+        <time
+          id="mazatlan-clock"
+          data-tz={profile.timezone}
+          data-card="clock"
+          class="cursor-default rounded bg-surface/80 px-1.5 py-0.5 text-[11px] text-muted tabular-nums"
+        >
+          --:-- mst
+        </time>
+      </p>
+    </div>
+    <PixelCompanion />
+  </header>
+
+  <div class="space-y-4 text-[0.98rem] leading-[1.95] text-muted">
+    {
+      lang === 'en' ? (
+        <>
+          <p>
+            full-stack developer with a backend and agentic focus, building under{' '}
+            <span class="text-foreground">ingcapadev</span>. currently shipping systems at{' '}
+            <a href="#work" data-card="work:pisa" class="inline-pill text-foreground">
+              <span class="live-dot" />
+              <span>PiSA Farmacéutica</span>
+            </a>{' '}
+            (through DaCodes) and leading frontend as founding tech lead at{' '}
+            <span class="whitespace-nowrap"><a href="#work" data-card="work:nutriflex" class="inline-pill text-foreground"><PixelIcons name="spark" size={12} class="text-emerald-700 dark:text-emerald-400" /><span>NutriFlex</span></a>.</span>
+          </p>
+          <p>
+            i care about solving the right problem, keeping code quiet and readable, and building
+            small tools that remove friction, like{' '}
+            <a
+              href={profile.links.ai}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-pill text-foreground"
+            >
+              <PixelIcons name="terminal" size={12} class="text-sky-700 dark:text-sky-400" />
+              <span>ai workflow</span>
+            </a>{' '}
+            and writing what i learn on my{' '}
+            <span class="whitespace-nowrap"><a href={profile.links.blog} target="_blank" rel="noreferrer" class="inline-pill text-foreground"><PixelIcons name="book" size={12} class="text-amber-700 dark:text-amber-400" /><span>blog</span></a>.</span>
+          </p>
+          <p>
+            most days happen in the{' '}
+            <span data-card="neofetch" class="inline-pill cursor-default text-foreground">
+              <PixelIcons name="terminal" size={12} class="text-emerald-700 dark:text-emerald-400" />
+              <span>terminal</span>
+            </span>{' '}
+            with <span class="text-foreground">opencode</span>,{' '}
+            <span class="text-foreground">nvim</span>, and <span class="text-foreground">herdr</span>,
+            plus a mechanical keyboard, trying to make software feel calm, fast, and deliberate. here
+            is what i am up to{' '}
+            <a href={nowUrl} data-card="social:now" class="text-foreground">right now</a>.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            desarrollador full-stack con enfoque en backend y desarrollo agéntico, construyendo bajo{' '}
+            <span class="text-foreground">ingcapadev</span>. actualmente construyendo sistemas en{' '}
+            <a href="#work" data-card="work:pisa" class="inline-pill text-foreground">
+              <span class="live-dot" />
+              <span>PiSA Farmacéutica</span>
+            </a>{' '}
+            (vía DaCodes) y liderando el frontend como founding tech lead en{' '}
+            <span class="whitespace-nowrap"><a href="#work" data-card="work:nutriflex" class="inline-pill text-foreground"><PixelIcons name="spark" size={12} class="text-emerald-700 dark:text-emerald-400" /><span>NutriFlex</span></a>.</span>
+          </p>
+          <p>
+            me importa resolver el problema correcto, mantener el código limpio y legible, y crear
+            herramientas que eliminen fricción, como{' '}
+            <a
+              href={profile.links.ai}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-pill text-foreground"
+            >
+              <PixelIcons name="terminal" size={12} class="text-sky-700 dark:text-sky-400" />
+              <span>ai workflow</span>
+            </a>{' '}
+            y escribir lo que aprendo en mi{' '}
+            <span class="whitespace-nowrap"><a href={profile.links.blog} target="_blank" rel="noreferrer" class="inline-pill text-foreground"><PixelIcons name="book" size={12} class="text-amber-700 dark:text-amber-400" /><span>blog</span></a>.</span>
+          </p>
+          <p>
+            la mayoría de mis días pasan en la{' '}
+            <span data-card="neofetch" class="inline-pill cursor-default text-foreground">
+              <PixelIcons name="terminal" size={12} class="text-emerald-700 dark:text-emerald-400" />
+              <span>terminal</span>
+            </span>{' '}
+            con <span class="text-foreground">opencode</span>,{' '}
+            <span class="text-foreground">nvim</span> y <span class="text-foreground">herdr</span>, y
+            teclado mecánico, buscando que el software se sienta tranquilo, rápido y bien pensado.
+            aquí puedes ver en qué ando{' '}
+            <a href={nowUrl} data-card="social:now" class="text-foreground">ahora mismo</a>.
+          </p>
+        </>
+      )
+    }
+  </div>
+
+  <p class="mt-7 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-[0.92rem] text-subtle">
+    <span>{t('intro.reach')}</span>
+    <span><a href={profile.links.github} target="_blank" rel="noreferrer" data-card="social:github" class="text-foreground">github</a>,</span>
+    <a href={profile.links.linkedin} target="_blank" rel="noreferrer" data-card="social:linkedin" class="text-foreground">linkedin</a>
+    <span>{t('intro.or')}</span>
+    <a href={`mailto:${profile.email}`} data-card="social:email" data-copy-email={profile.email} class="text-foreground">email</a>
+    <span aria-hidden="true" class="px-0.5">·</span>
+    <a href={profile.links.cv} target="_blank" rel="noreferrer" data-card="social:cv" class="font-mono text-xs text-muted">cv.ingcapadev.com ↗</a>
+  </p>
+</section>
+
+<script>
+  function updateMazatlanClock() {
+    const el = document.getElementById('mazatlan-clock');
+    if (!el) return;
+    const tz = el.getAttribute('data-tz') || 'America/Mazatlan';
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+    el.textContent = `${formatter.format(new Date())} mst`;
+  }
+
+  function initClock() {
+    updateMazatlanClock();
+    const w = window as unknown as { __clockInterval?: number };
+    if (w.__clockInterval) clearInterval(w.__clockInterval);
+    w.__clockInterval = window.setInterval(updateMazatlanClock, 30_000);
+  }
+
+  initClock();
+  document.addEventListener('astro:page-load', initClock);
+</script>

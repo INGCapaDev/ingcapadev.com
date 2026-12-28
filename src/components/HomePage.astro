@@ -1,0 +1,48 @@
+---
+import ActivityHeatmap from '@/components/ActivityHeatmap.astro';
+import BottomIndex from '@/components/BottomIndex.astro';
+import CommandPalette from '@/components/CommandPalette.astro';
+import Footer from '@/components/Footer.astro';
+import HoverCard from '@/components/HoverCard.astro';
+import IntroSection from '@/components/IntroSection.astro';
+import ProjectsSection from '@/components/ProjectsSection.astro';
+import TopAtmosphere from '@/components/TopAtmosphere.astro';
+import WorkSection from '@/components/WorkSection.astro';
+import WritingSection from '@/components/WritingSection.astro';
+import { profileByLang } from '@/data/profile';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { fetchGithubHeatmap } from '@/lib/github';
+import { fetchWritingPosts } from '@/lib/rss';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = profileByLang[lang];
+
+const [heatmap, posts] = await Promise.all([
+  fetchGithubHeatmap('ingcapadev', lang, 26),
+  fetchWritingPosts(lang, 8),
+]);
+---
+
+<BaseLayout title={t('meta.title')} description={t('meta.description')} lang={lang}>
+  <TopAtmosphere />
+
+  <main class="mx-auto w-full max-w-[var(--max-width-reading)] px-5">
+    <IntroSection profile={profile} lang={lang} />
+    <WorkSection work={profile.work} cvUrl={profile.links.cv} lang={lang} />
+    <ActivityHeatmap heatmap={heatmap} githubUrl={profile.links.github} lang={lang} />
+    <ProjectsSection projects={profile.projects} lang={lang} />
+    <WritingSection posts={posts} blogUrl={profile.links.blog} lang={lang} />
+    <Footer lang={lang} cvUrl={profile.links.cv} />
+  </main>
+
+  <BottomIndex lang={lang} cvUrl={profile.links.cv} />
+  <HoverCard profile={profile} lang={lang} />
+  <CommandPalette profile={profile} lang={lang} />
+</BaseLayout>
