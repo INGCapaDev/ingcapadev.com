@@ -1,0 +1,22 @@
+name: Scheduled Rebuild (Cloudflare Pages)
+
+on:
+  schedule:
+    # Every 3 days at 13:00 UTC (06:00 MST Mazatlán)
+    - cron: '0 13 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages Deploy Hook
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.CF_PAGES_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "CF_PAGES_DEPLOY_HOOK_URL secret is not configured. Skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK_URL"
+          echo "Cloudflare Pages rebuild triggered successfully."
