@@ -22,10 +22,10 @@ const items = [
 ];
 ---
 
-<!-- Desktop simplified bottom index + walking pixel traveler (md+) -->
+<!-- Tablet & Desktop simplified bottom index + walking pixel traveler (sm+) -->
 <nav
   aria-label="Section index"
-  class="pointer-events-none fixed inset-x-0 bottom-0 z-30 hidden justify-center bg-gradient-to-t from-background via-background/92 to-transparent pt-7 pb-3 px-3 md:flex"
+  class="pointer-events-none fixed inset-x-0 bottom-0 z-30 hidden justify-center bg-gradient-to-t from-background via-background/92 to-transparent pt-7 pb-3 px-3 sm:flex"
 >
   <div
     id="bottom-nav-track"
@@ -185,7 +185,7 @@ const items = [
   </div>
 </nav>
 
-<!-- Mobile & Tablet Minimalist Bottom Sheet (< md) -->
+<!-- Mobile Minimalist Bottom Drawer (< sm) -->
 <div
   id="rpg-nav-overlay"
   data-open="false"
@@ -193,13 +193,13 @@ const items = [
   role="dialog"
   aria-modal="true"
   aria-label={fastTravelLabel}
-  class="fixed inset-0 z-[45] md:hidden"
+  class="fixed inset-0 z-[45] sm:hidden"
 >
   <div id="rpg-nav-backdrop" class="rpg-nav-backdrop absolute inset-0 bg-black/25 dark:bg-black/45"></div>
 
   <div
     id="rpg-nav-sheet"
-    class="rpg-nav-sheet fixed inset-x-0 bottom-0 mx-auto w-full max-w-[420px] rounded-t-2xl border-t border-border bg-background/98 px-6 pt-3 pb-[calc(1.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:border-x"
+    class="rpg-nav-sheet fixed inset-x-0 bottom-0 w-full rounded-t-2xl border-t border-border bg-background/98 px-6 pt-3 pb-[calc(1.75rem+env(safe-area-inset-bottom))] backdrop-blur-md"
   >
     <!-- Native bottom-sheet drag handle -->
     <div aria-hidden="true" class="mx-auto mb-5 h-1 w-9 rounded-full bg-border-strong/75"></div>
@@ -252,38 +252,29 @@ const items = [
       </ul>
     </nav>
 
-    <div class="mt-4 flex items-center justify-between border-t border-border pt-3.5 font-mono text-xs text-subtle">
-      <div class="flex items-center gap-2.5">
-        <a
-          href={nowUrl}
-          data-rpg-close
-          class="no-underline-link py-1 transition-colors hover:text-foreground"
-        >
-          {t('nav.now')}
-        </a>
-        <span aria-hidden="true" class="text-border-strong">·</span>
-        <a
-          href={cvUrl}
-          target="_blank"
-          rel="noreferrer"
-          data-rpg-close
-          class="no-underline-link py-1 transition-colors hover:text-foreground"
-        >
-          {t('nav.cv')} ↗
-        </a>
-      </div>
-      <button
-        type="button"
+    <div class="mt-4 flex items-center gap-2.5 border-t border-border pt-3.5 font-mono text-xs text-subtle">
+      <a
+        href={nowUrl}
         data-rpg-close
-        class="cursor-pointer py-1 text-subtle transition-colors hover:text-foreground"
+        class="no-underline-link py-1 transition-colors hover:text-foreground"
       >
-        {lang === 'en' ? 'close' : 'cerrar'}
-      </button>
+        {t('nav.now')}
+      </a>
+      <span aria-hidden="true" class="text-border-strong">·</span>
+      <a
+        href={cvUrl}
+        target="_blank"
+        rel="noreferrer"
+        data-rpg-close
+        class="no-underline-link py-1 transition-colors hover:text-foreground"
+      >
+        {t('nav.cv')} ↗
+      </a>
     </div>
   </div>
 </div>
 
-<!-- Mobile & Tablet Minimalist Floating Dock (< md) -->
+<!-- Mobile Corner Trigger: Pixel Traveler perched above quiet "menu" (< sm) -->
 <button
   type="button"
   id="rpg-nav-dock"
@@ -291,12 +282,12 @@ const items = [
   aria-expanded="false"
   aria-controls="rpg-nav-overlay"
   aria-label={toggleAriaLabel}
-  class="fixed bottom-4 left-1/2 z-40 flex min-h-[38px] -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full border border-border bg-background/90 px-3 py-1 backdrop-blur-md transition-colors hover:border-border-strong md:hidden"
+  class="fixed right-4 bottom-3.5 z-40 flex cursor-pointer flex-col items-center select-none bg-transparent p-1 focus-visible:outline-1 focus-visible:outline-subtle sm:hidden"
 >
   <!-- Mini chibi pixel traveler with glowing amber lantern -->
   <svg
-    width="20"
-    height="20"
+    width="28"
+    height="28"
     viewBox="0 0 18 18"
     fill="none"
     shape-rendering="crispEdges"
@@ -389,41 +380,8 @@ const items = [
     <rect x="9" y="16" width="3" height="1" fill="#302018" />
   </svg>
 
-  <!-- Live active section label -->
-  <span id="rpg-active-label" class="font-mono text-xs text-foreground">
-    {items[0].label}
-  </span>
-
-  <!-- Quiet chevron indicator -->
-  <span aria-hidden="true" class="relative flex h-3 w-3 shrink-0 items-center justify-center text-subtle">
-    <svg
-      width="8"
-      height="6"
-      viewBox="0 0 8 6"
-      fill="none"
-      shape-rendering="crispEdges"
-      class="rpg-icon-map pixel-art"
-    >
-      <rect x="3" y="1" width="2" height="1" fill="currentColor" />
-      <rect x="2" y="2" width="1" height="1" fill="currentColor" />
-      <rect x="5" y="2" width="1" height="1" fill="currentColor" />
-      <rect x="1" y="3" width="1" height="1" fill="currentColor" />
-      <rect x="6" y="3" width="1" height="1" fill="currentColor" />
-    </svg>
-    <svg
-      width="8"
-      height="6"
-      viewBox="0 0 8 6"
-      fill="none"
-      shape-rendering="crispEdges"
-      class="rpg-icon-close pixel-art text-foreground"
-    >
-      <rect x="1" y="1" width="1" height="1" fill="currentColor" />
-      <rect x="6" y="1" width="1" height="1" fill="currentColor" />
-      <rect x="2" y="2" width="1" height="1" fill="currentColor" />
-      <rect x="5" y="2" width="1" height="1" fill="currentColor" />
-      <rect x="3" y="3" width="2" height="1" fill="currentColor" />
-    </svg>
+  <span class="-mt-0.5 font-mono text-[10px] leading-none text-subtle transition-colors hover:text-foreground">
+    menu
   </span>
 </button>
 
@@ -460,6 +418,8 @@ const items = [
     let lockUntil = 0;
     let isRpgOpen = false;
 
+    const rpgSheet = document.getElementById('rpg-nav-sheet');
+
     function setRpgOpen(open: boolean) {
       isRpgOpen = open;
       const value = open ? 'true' : 'false';
@@ -471,6 +431,15 @@ const items = [
         rpgDock.dataset.open = value;
         rpgDock.setAttribute('aria-expanded', value);
       }
+      if (rpgSheet) {
+        rpgSheet.style.transition = '';
+        rpgSheet.style.transform = '';
+      }
+      if (rpgBackdrop) {
+        rpgBackdrop.style.transition = '';
+        rpgBackdrop.style.opacity = '';
+      }
+      document.documentElement.style.overflow = open ? 'hidden' : '';
     }
 
     function positionTraveler(id: string, animate: boolean) {
@@ -626,20 +595,64 @@ const items = [
       clickHandlers.push({ el: rpgBackdrop, fn: onBackdropClick });
     }
 
-    const rpgSheet = document.getElementById('rpg-nav-sheet');
-    let sheetStartY = 0;
-    const onSheetTouchStart = (e: TouchEvent) => {
-      sheetStartY = e.touches[0]?.clientY ?? 0;
+    let isDraggingSheet = false;
+    let dragStartY = 0;
+    let dragStartTime = 0;
+    let lastDy = 0;
+
+    const onSheetPointerDown = (e: PointerEvent) => {
+      if (!isRpgOpen || !rpgSheet) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('a, button')) return;
+      isDraggingSheet = true;
+      dragStartY = e.clientY;
+      dragStartTime = performance.now();
+      lastDy = 0;
+      rpgSheet.style.transition = 'none';
+      if (rpgBackdrop) rpgBackdrop.style.transition = 'none';
+      rpgSheet.setPointerCapture(e.pointerId);
     };
-    const onSheetTouchEnd = (e: TouchEvent) => {
-      const endY = e.changedTouches[0]?.clientY ?? 0;
-      if (endY - sheetStartY > 45 && isRpgOpen) {
-        setRpgOpen(false);
+
+    const onSheetPointerMove = (e: PointerEvent) => {
+      if (!isDraggingSheet || !rpgSheet) return;
+      const rawDy = e.clientY - dragStartY;
+      const dy = rawDy < 0 ? rawDy * 0.14 : rawDy;
+      lastDy = rawDy;
+      rpgSheet.style.transform = `translate3d(0, ${dy}px, 0)`;
+      if (rpgBackdrop && rawDy > 0) {
+        const height = rpgSheet.offsetHeight || 260;
+        rpgBackdrop.style.opacity = String(Math.max(0, 1 - rawDy / height));
       }
     };
+
+    const onSheetPointerEnd = (e: PointerEvent) => {
+      if (!isDraggingSheet || !rpgSheet) return;
+      isDraggingSheet = false;
+      try {
+        rpgSheet.releasePointerCapture(e.pointerId);
+      } catch {}
+
+      const elapsed = Math.max(1, performance.now() - dragStartTime);
+      const velocity = lastDy / elapsed;
+      const height = rpgSheet.offsetHeight || 260;
+      const shouldClose = lastDy > height * 0.28 || (lastDy > 24 && velocity > 0.45);
+
+      rpgSheet.style.transition = '';
+      if (rpgBackdrop) rpgBackdrop.style.transition = '';
+
+      if (shouldClose) {
+        setRpgOpen(false);
+      } else {
+        rpgSheet.style.transform = '';
+        if (rpgBackdrop) rpgBackdrop.style.opacity = '';
+      }
+    };
+
     if (rpgSheet) {
-      rpgSheet.addEventListener('touchstart', onSheetTouchStart, { passive: true });
-      rpgSheet.addEventListener('touchend', onSheetTouchEnd, { passive: true });
+      rpgSheet.addEventListener('pointerdown', onSheetPointerDown);
+      rpgSheet.addEventListener('pointermove', onSheetPointerMove);
+      rpgSheet.addEventListener('pointerup', onSheetPointerEnd);
+      rpgSheet.addEventListener('pointercancel', onSheetPointerEnd);
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -658,7 +671,7 @@ const items = [
     };
 
     const onResize = () => {
-      if (window.innerWidth >= 768 && isRpgOpen) {
+      if (window.innerWidth >= 640 && isRpgOpen) {
         setRpgOpen(false);
       }
       if (currentActiveId) {
@@ -679,9 +692,12 @@ const items = [
         rafId = 0;
       }
       if (rpgSheet) {
-        rpgSheet.removeEventListener('touchstart', onSheetTouchStart);
-        rpgSheet.removeEventListener('touchend', onSheetTouchEnd);
+        rpgSheet.removeEventListener('pointerdown', onSheetPointerDown);
+        rpgSheet.removeEventListener('pointermove', onSheetPointerMove);
+        rpgSheet.removeEventListener('pointerup', onSheetPointerEnd);
+        rpgSheet.removeEventListener('pointercancel', onSheetPointerEnd);
       }
+      document.documentElement.style.overflow = '';
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('wheel', releaseLock);
