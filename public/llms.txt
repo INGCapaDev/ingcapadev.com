@@ -1,0 +1,40 @@
+# Alvaro Capaceta (ingcapadev)
+
+> Personal website and canonical identity hub for Alvaro Capaceta (`ingcapadev`), a Full-Stack & Agentic Software Engineer based in Mazatlán, Sinaloa, Mexico.
+
+- Canonical site: https://ingcapadev.com/
+- Spanish version: https://ingcapadev.com/es/
+- Now page (current focus): https://ingcapadev.com/now
+- Printable CV / Resume: https://cv.ingcapadev.com/
+- Technical Blog (EN/ES): https://blog.ingcapadev.com/ (RSS: https://blog.ingcapadev.com/rss.xml)
+- GitHub: https://github.com/ingcapadev
+- LinkedIn: https://www.linkedin.com/in/ingcapadev/
+- Contact: ingcapadev@gmail.com
+
+## About
+
+Alvaro Capaceta (`Alvaro Capaceta Magallanes`, publicly known as `ingcapadev`) is a full-stack software engineer with a strong backend, frontend architecture, and agentic development focus. He builds calm, fast, deliberate software and human-in-the-loop AI engineering workflows (`"AI executes. The human directs."`). His daily terminal workflow centers on OpenCode, Neovim, and Herdr.
+
+## Work Experience
+
+- **PiSA Farmacéutica** *(through DaCodes)* — Full-Stack Developer · Agentic Development (Dec 2026 – Present, Guadalajara · Remote). Building full-stack web and data systems with agentic development workflows across React, Node.js, PostgreSQL, Google Cloud Platform (GCP), and BigQuery.
+- **NutriFlex** (https://app.nutriflex.fit) — Founding Frontend Tech Lead (Dec 2024 – Present, Berlin · Remote). First frontend hire; took the flagship web application from concept to production and led a team of 4 frontend engineers. Architected a Domain-Driven Design (DDD) frontend with React, TypeScript, TanStack Query & Router, Zod, Vite, Vitest, and a Figma-backed Tailwind + Storybook design system, plus Partners, Affiliates, and Admin portals with Stripe billing.
+- **Voltz** — Lead Growth Software Engineer (Jul 2025 – Nov 2026) & Full-Stack Developer (Oct 2023 – Aug 2025, Guadalajara · Remote). Led technical growth strategy and e-commerce systems for Mexico's electrical materials marketplace. Built an experimentation framework (+15% conversion, +25% feature adoption, +$120k USD/yr revenue, -$10k/yr ops cost), automated 20+ manual workflows (~15 hrs/week saved, +30% efficiency), and architected AI-powered recommendations (+8% AOV), checkout/quoting redesigns, and Firebase/Hono analytics APIs.
+- **Luthor Solutions** — Web Developer (Jun 2023 – Jul 2025, Guadalajara · Remote). Built NestJS APIs and microservices (Neo4j, SQL, Firebase, SQLite; +15% API response speed), Cloudflare R2 storage, and responsive React, Next.js & Tailwind applications (+25% engagement).
+
+## Featured Projects
+
+- **INGCapaDev AI Workflow** (https://ai.ingcapadev.com/ · https://github.com/INGCapaDev/ingcapadev-ai-workflow): Human-in-the-loop AI engineering workflow for OpenCode featuring collaborative planning, small verifiable tasks, and two-angle review.
+- **Capa Wallet** (https://wallet.ingcapadev.com/ · https://github.com/INGCapaDev/capa-wallet): Interactive browser wallet to display and share bank transfer details in one tap, with a 3D card carousel, card flip, and keyboard controls.
+- **Personal Blog** (https://blog.ingcapadev.com/ · https://github.com/INGCapaDev/my-blog): Bilingual EN/ES static Astro blog covering backend engineering, AI workflows, productivity, and developer craft (100/100 Lighthouse).
+- **Minimalist CV** (https://cv.ingcapadev.com/ · https://github.com/INGCapaDev/minimalist-resume): Print-first bilingual resume with command palette, keyboard shortcuts, and clean PDF export.
+- **Aura Series API** (Case study: https://ingcapadev.com/projects/aura-series): Private backend API built at Luthor Solutions with NestJS and Neo4j for the Aura Series / Premios Aura digital entertainment ecosystem (1.1M+ audience), powering graph-based recommendations, search, JWT/OAuth auth, and transactional email.
+
+## Core Skills & Technologies
+
+TypeScript, React, Node.js, NestJS, Go (Golang), Hono, Astro, Tailwind CSS, TanStack Query & Router, Zod, Vite, Vitest, Neo4j, PostgreSQL, Google BigQuery, Firebase, Google Cloud Platform (GCP), Cloudflare Pages & R2, Domain-Driven Design (DDD), Agentic Development, OpenCode, Neovim.
+
+## Education & Languages
+
+- **Education:** Engineer's degree in Information Technology, Universidad Politécnica de Sinaloa (2020 – 2023).
+- **Languages:** Spanish (Native), English (Professional working proficiency).

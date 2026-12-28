@@ -43,19 +43,52 @@ const jsonLd = {
       publisher: { '@id': 'https://ingcapadev.com/#person' },
     },
     {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profilepage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': 'https://ingcapadev.com/#website' },
+      mainEntity: { '@id': 'https://ingcapadev.com/#person' },
+    },
+    {
       '@type': 'Person',
       '@id': 'https://ingcapadev.com/#person',
       name: 'Alvaro Capaceta',
-      alternateName: 'ingcapadev',
+      alternateName: ['ingcapadev', 'INGCapaDev', 'Alvaro Capaceta Magallanes'],
       url: 'https://ingcapadev.com/',
+      image: ogImageUrl,
       email: 'mailto:ingcapadev@gmail.com',
       jobTitle: 'Full-Stack & Agentic Software Engineer',
+      description:
+        'Full-stack software engineer focused on backend systems, frontend architecture, and human-in-the-loop agentic development.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Mazatlán',
         addressRegion: 'Sinaloa',
         addressCountry: 'MX',
       },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Universidad Politécnica de Sinaloa',
+      },
+      knowsLanguage: ['en', 'es'],
+      knowsAbout: [
+        'Full-Stack Development',
+        'Agentic Development',
+        'TypeScript',
+        'React',
+        'Node.js',
+        'NestJS',
+        'Go',
+        'Neo4j',
+        'PostgreSQL',
+        'Google BigQuery',
+        'Domain-Driven Design',
+        'Astro',
+        'Cloudflare',
+      ],
       worksFor: [
         { '@type': 'Organization', name: 'PiSA Farmacéutica' },
         { '@type': 'Organization', name: 'NutriFlex', url: 'https://app.nutriflex.fit' },
@@ -90,6 +123,12 @@ const jsonLd = {
       type="application/rss+xml"
       title="INGCapaDev Blog — RSS"
       href="https://blog.ingcapadev.com/rss.xml"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs Context — Alvaro Capaceta (ingcapadev)"
+      href="https://ingcapadev.com/llms.txt"
     />
 
     <!-- Favicons & Manifest -->
