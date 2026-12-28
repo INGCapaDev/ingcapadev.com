@@ -10,19 +10,22 @@ interface Props {
 const { lang, cvUrl } = Astro.props;
 const t = useTranslations(lang);
 const nowUrl = lang === 'en' ? '/now' : '/es/now';
+const fastTravelLabel = lang === 'es' ? 'viaje rápido' : 'fast travel';
+const toggleAriaLabel = lang === 'es' ? 'Abrir menú de viaje rápido' : 'Open fast travel menu';
 
 const items = [
-  { id: 'intro', label: t('nav.intro'), key: '1' },
-  { id: 'work', label: t('nav.work'), key: '2' },
-  { id: 'activity', label: t('nav.activity'), key: '3' },
-  { id: 'projects', label: t('nav.projects'), key: '4' },
-  { id: 'writing', label: t('nav.writing'), key: '5' },
+  { id: 'intro', label: t('nav.intro'), key: '1', index: '01' },
+  { id: 'work', label: t('nav.work'), key: '2', index: '02' },
+  { id: 'activity', label: t('nav.activity'), key: '3', index: '03' },
+  { id: 'projects', label: t('nav.projects'), key: '4', index: '04' },
+  { id: 'writing', label: t('nav.writing'), key: '5', index: '05' },
 ];
 ---
 
+<!-- Desktop simplified bottom index + walking pixel traveler (md+) -->
 <nav
   aria-label="Section index"
-  class="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center bg-gradient-to-t from-background via-background/92 to-transparent pt-7 pb-3 px-3"
+  class="pointer-events-none fixed inset-x-0 bottom-0 z-30 hidden justify-center bg-gradient-to-t from-background via-background/92 to-transparent pt-7 pb-3 px-3 md:flex"
 >
   <div
     id="bottom-nav-track"
@@ -182,13 +185,312 @@ const items = [
   </div>
 </nav>
 
+<!-- Mobile & Tablet RPG Pixel-Art Fast-Travel Sheet (< md) -->
+<div
+  id="rpg-nav-overlay"
+  data-open="false"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label={fastTravelLabel}
+  class="fixed inset-0 z-[35] md:hidden"
+>
+  <div
+    id="rpg-nav-backdrop"
+    class="rpg-nav-backdrop absolute inset-0 bg-background/65 backdrop-blur-sm"
+  >
+  </div>
+
+  <div
+    class="rpg-nav-sheet fixed bottom-20 left-1/2 w-[calc(100vw-2rem)] max-w-[340px] rounded-xl border border-border-strong bg-background/96 p-4 shadow-2xl"
+  >
+    <!-- RPG pixel-art inner corner ornaments -->
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute top-2 left-2 h-1 w-1 bg-[#e8a848]/75 dark:bg-[#e8a848]/65"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute top-2 right-2 h-1 w-1 bg-[#e8a848]/75 dark:bg-[#e8a848]/65"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-2 left-2 h-1 w-1 bg-[#e8a848]/75 dark:bg-[#e8a848]/65"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-2 right-2 h-1 w-1 bg-[#e8a848]/75 dark:bg-[#e8a848]/65"
+    ></span>
+
+    <!-- Header row -->
+    <div class="mb-3 flex items-center justify-between px-1">
+      <div class="flex items-center gap-1.5 font-mono text-[11px] text-muted">
+        <svg
+          width="10"
+          height="10"
+          viewBox="0 0 9 9"
+          fill="none"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+          class="rpg-star-twinkle pixel-art shrink-0"
+        >
+          <rect x="4" y="0" width="1" height="2" fill="#e8a848" />
+          <rect x="4" y="7" width="1" height="2" fill="#e8a848" />
+          <rect x="0" y="4" width="2" height="1" fill="#e8a848" />
+          <rect x="7" y="4" width="2" height="1" fill="#e8a848" />
+          <rect x="3" y="3" width="3" height="3" fill="#e8a848" />
+          <rect x="4" y="4" width="1" height="1" fill="#fef08a" />
+        </svg>
+        <span>{fastTravelLabel}</span>
+      </div>
+      <span class="font-mono text-[10px] text-subtle">{t('intro.location')}</span>
+    </div>
+
+    <!-- Section waypoints -->
+    <nav aria-label={fastTravelLabel}>
+      <ul class="space-y-1">
+        {
+          items.map((item, i) => (
+            <li>
+              <a
+                href={`#${item.id}`}
+                data-rpg-target={item.id}
+                data-rpg-label={item.label}
+                data-active={i === 0 ? 'true' : 'false'}
+                style={`--rpg-idx: ${i};`}
+                class="rpg-nav-row no-underline-link flex min-h-[42px] items-center justify-between rounded-lg border border-transparent px-3 py-2 font-mono text-xs text-muted hover:text-foreground data-[active=true]:border-border-strong/70 data-[active=true]:bg-surface/80 data-[active=true]:text-foreground"
+              >
+                <span class="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center"
+                  >
+                    <svg
+                      width="7"
+                      height="8"
+                      viewBox="0 0 6 7"
+                      fill="none"
+                      shape-rendering="crispEdges"
+                      class="rpg-pointer pixel-art absolute"
+                    >
+                      <rect x="0" y="0" width="1" height="7" fill="#e8a848" />
+                      <rect x="1" y="1" width="1" height="5" fill="#e8a848" />
+                      <rect x="2" y="2" width="2" height="3" fill="#e8a848" />
+                      <rect x="4" y="3" width="1" height="1" fill="#fef08a" />
+                    </svg>
+                    <span class="rpg-dot h-1 w-1 bg-border-strong" />
+                  </span>
+                  <span>{item.label}</span>
+                </span>
+                <span class="text-[10px] text-subtle">{item.index}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Footer quick actions -->
+    <div class="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3">
+      <a
+        href={nowUrl}
+        data-rpg-close
+        class="no-underline-link flex min-h-[38px] items-center justify-center rounded-lg border border-border bg-surface/50 px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground"
+      >
+        {t('nav.now')}
+      </a>
+      <a
+        href={cvUrl}
+        target="_blank"
+        rel="noreferrer"
+        data-rpg-close
+        class="no-underline-link flex min-h-[38px] items-center justify-center rounded-lg border border-border bg-surface/50 px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground"
+      >
+        {t('nav.cv')} ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile & Tablet Floating Dock Trigger (< md) -->
+<button
+  type="button"
+  id="rpg-nav-dock"
+  data-open="false"
+  aria-expanded="false"
+  aria-controls="rpg-nav-overlay"
+  aria-label={toggleAriaLabel}
+  class="fixed bottom-4 left-1/2 z-40 flex min-h-[44px] -translate-x-1/2 cursor-pointer items-center gap-2.5 rounded-full border border-border-strong bg-background/92 px-3.5 py-1.5 shadow-lg backdrop-blur-md md:hidden"
+>
+  <!-- Mini chibi pixel traveler with glowing amber lantern -->
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 18 18"
+    fill="none"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+    class="rpg-dock-traveler pixel-art shrink-0"
+  >
+    <!-- Warm pulsing lantern halo -->
+    <g class="frame-glow">
+      <rect x="14" y="8" width="2" height="1" fill="#e8a848" />
+      <rect x="13" y="9" width="1" height="3" fill="#e8a848" />
+      <rect x="16" y="9" width="1" height="3" fill="#e8a848" />
+      <rect x="14" y="12" width="2" height="1" fill="#e8a848" />
+    </g>
+
+    <!-- Rounded forest-green hood -->
+    <rect x="5" y="1" width="6" height="1" fill="#1d241f" />
+    <rect x="4" y="2" width="1" height="1" fill="#1d241f" />
+    <rect x="5" y="2" width="2" height="1" fill="#689f76" />
+    <rect x="7" y="2" width="4" height="1" fill="#4f7f5c" />
+    <rect x="11" y="2" width="1" height="1" fill="#1d241f" />
+
+    <rect x="3" y="3" width="1" height="2" fill="#1d241f" />
+    <rect x="4" y="3" width="2" height="1" fill="#689f76" />
+    <rect x="6" y="3" width="5" height="1" fill="#4f7f5c" />
+    <rect x="11" y="3" width="1" height="1" fill="#3a6346" />
+    <rect x="12" y="3" width="1" height="4" fill="#1d241f" />
+
+    <!-- Hood sides + warm brown hair bangs -->
+    <rect x="4" y="4" width="1" height="3" fill="#4f7f5c" />
+    <rect x="5" y="4" width="1" height="1" fill="#3a6346" />
+    <rect x="6" y="4" width="5" height="1" fill="#5c3a23" />
+    <rect x="11" y="4" width="1" height="1" fill="#3a6346" />
+
+    <!-- Warm peach face + blinking eyes -->
+    <rect x="3" y="5" width="1" height="3" fill="#1d241f" />
+    <rect x="5" y="5" width="1" height="2" fill="#5c3a23" />
+    <rect x="6" y="5" width="5" height="3" fill="#f0c9a0" />
+    <rect x="11" y="5" width="1" height="2" fill="#4a2e1b" />
+    <g class="traveler-eyes">
+      <rect x="7" y="6" width="1" height="1" fill="#1c1a17" />
+      <rect x="10" y="6" width="1" height="1" fill="#1c1a17" />
+    </g>
+    <rect x="6" y="7" width="1" height="1" fill="#e2ae86" />
+    <rect x="10" y="7" width="1" height="1" fill="#e2ae86" />
+
+    <!-- Forest-green cape + shoulder drape -->
+    <rect x="2" y="8" width="1" height="5" fill="#1d241f" />
+    <rect x="3" y="8" width="2" height="1" fill="#689f76" />
+    <rect x="5" y="8" width="6" height="1" fill="#4f7f5c" />
+    <rect x="11" y="8" width="1" height="1" fill="#3a6346" />
+    <rect x="12" y="8" width="1" height="1" fill="#1d241f" />
+
+    <!-- Cloak + leather tunic + arm holding lantern -->
+    <rect x="3" y="9" width="3" height="1" fill="#4f7f5c" />
+    <rect x="6" y="9" width="4" height="1" fill="#6b5344" />
+    <rect x="10" y="9" width="2" height="1" fill="#4f7f5c" />
+    <rect x="12" y="9" width="1" height="1" fill="#f0c9a0" />
+
+    <rect x="3" y="10" width="2" height="2" fill="#4f7f5c" />
+    <rect x="5" y="10" width="1" height="2" fill="#3a6346" />
+    <rect x="6" y="10" width="5" height="1" fill="#6b5344" />
+    <rect x="11" y="10" width="1" height="2" fill="#3a6346" />
+
+    <!-- Belt with gold buckle -->
+    <rect x="6" y="11" width="2" height="1" fill="#3f2b22" />
+    <rect x="8" y="11" width="1" height="1" fill="#d9a441" />
+    <rect x="9" y="11" width="2" height="1" fill="#3f2b22" />
+
+    <!-- Lower tunic & cape hem -->
+    <rect x="3" y="12" width="2" height="1" fill="#3a6346" />
+    <rect x="5" y="12" width="6" height="1" fill="#594336" />
+    <rect x="11" y="12" width="1" height="1" fill="#1d241f" />
+    <rect x="3" y="13" width="9" height="1" fill="#2d3b31" />
+
+    <!-- Glowing warm pixel lantern -->
+    <g class="traveler-lantern">
+      <rect x="14" y="8" width="2" height="1" fill="#4a3326" />
+      <rect x="13" y="9" width="1" height="3" fill="#4a3326" />
+      <rect x="14" y="9" width="2" height="1" fill="#fef08a" />
+      <rect x="14" y="10" width="2" height="1" fill="#fbbf24" />
+      <rect x="14" y="11" width="2" height="1" fill="#e8a848" />
+      <rect x="16" y="9" width="1" height="3" fill="#4a3326" />
+      <rect x="13" y="12" width="4" height="1" fill="#4a3326" />
+    </g>
+
+    <!-- Planted boots -->
+    <rect x="5" y="14" width="2" height="2" fill="#4a3326" />
+    <rect x="5" y="16" width="3" height="1" fill="#302018" />
+    <rect x="9" y="14" width="2" height="2" fill="#4a3326" />
+    <rect x="9" y="16" width="3" height="1" fill="#302018" />
+  </svg>
+
+  <!-- Live active section label -->
+  <span id="rpg-active-label" class="font-mono text-xs text-foreground">
+    {items[0].label}
+  </span>
+
+  <!-- Subtle divider -->
+  <span aria-hidden="true" class="h-3.5 w-px bg-border-strong/70"></span>
+
+  <!-- Pixel-art compass / close icon morph -->
+  <span aria-hidden="true" class="relative flex h-4 w-4 shrink-0 items-center justify-center">
+    <!-- Pixel compass icon -->
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 12 12"
+      fill="none"
+      shape-rendering="crispEdges"
+      class="rpg-icon-map pixel-art text-muted"
+    >
+      <rect x="3" y="1" width="6" height="1" fill="currentColor" />
+      <rect x="3" y="10" width="6" height="1" fill="currentColor" />
+      <rect x="1" y="3" width="1" height="6" fill="currentColor" />
+      <rect x="10" y="3" width="1" height="6" fill="currentColor" />
+      <rect x="2" y="2" width="1" height="1" fill="currentColor" />
+      <rect x="9" y="2" width="1" height="1" fill="currentColor" />
+      <rect x="2" y="9" width="1" height="1" fill="currentColor" />
+      <rect x="9" y="9" width="1" height="1" fill="currentColor" />
+      <!-- Compass needle (north-east amber, south-west subtle) -->
+      <rect x="7" y="3" width="2" height="2" fill="#e8a848" />
+      <rect x="6" y="4" width="2" height="2" fill="#e8a848" />
+      <rect x="5" y="5" width="2" height="2" fill="#fef08a" />
+      <rect x="4" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="3" y="7" width="2" height="2" fill="currentColor" />
+    </svg>
+
+    <!-- Pixel × close icon -->
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 12 12"
+      fill="none"
+      shape-rendering="crispEdges"
+      class="rpg-icon-close pixel-art text-foreground"
+    >
+      <rect x="2" y="2" width="2" height="2" fill="currentColor" />
+      <rect x="4" y="4" width="1" height="1" fill="currentColor" />
+      <rect x="5" y="5" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="7" width="1" height="1" fill="currentColor" />
+      <rect x="8" y="8" width="2" height="2" fill="currentColor" />
+      <rect x="8" y="2" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="4" width="1" height="1" fill="currentColor" />
+      <rect x="4" y="7" width="1" height="1" fill="currentColor" />
+      <rect x="2" y="8" width="2" height="2" fill="currentColor" />
+    </svg>
+  </span>
+</button>
+
 <script>
   function initScrollSpy() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('section[data-section]'));
     const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-target]'));
+    const rpgLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rpg-target]'));
+    const rpgCloseLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('[data-rpg-close]')
+    );
     const traveler = document.getElementById('nav-traveler');
     const sprite = traveler?.querySelector<HTMLElement>('.traveler-sprite') ?? null;
-    if (sections.length === 0 || navLinks.length === 0) return;
+    const rpgDock = document.getElementById('rpg-nav-dock');
+    const rpgOverlay = document.getElementById('rpg-nav-overlay');
+    const rpgBackdrop = document.getElementById('rpg-nav-backdrop');
+    const rpgActiveLabel = document.getElementById('rpg-active-label');
+
+    if (sections.length === 0 || (navLinks.length === 0 && rpgLinks.length === 0)) return;
 
     const w = window as unknown as {
       __scrollSpyCleanup?: () => void;
@@ -204,11 +506,25 @@ const items = [
     let currentActiveId = '';
     let prevX: number | null = null;
     let lockUntil = 0;
+    let isRpgOpen = false;
+
+    function setRpgOpen(open: boolean) {
+      isRpgOpen = open;
+      const value = open ? 'true' : 'false';
+      if (rpgOverlay) {
+        rpgOverlay.dataset.open = value;
+        rpgOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+      if (rpgDock) {
+        rpgDock.dataset.open = value;
+        rpgDock.setAttribute('aria-expanded', value);
+      }
+    }
 
     function positionTraveler(id: string, animate: boolean) {
       if (!traveler) return;
       const activeLink = navLinks.find((link) => link.dataset.navTarget === id);
-      if (!activeLink) return;
+      if (!activeLink || activeLink.offsetWidth === 0) return;
 
       const targetX = Math.round(activeLink.offsetLeft + activeLink.offsetWidth / 2 - 14);
 
@@ -246,6 +562,17 @@ const items = [
     function setActive(id: string) {
       for (const link of navLinks) {
         link.dataset.active = link.dataset.navTarget === id ? 'true' : 'false';
+      }
+      let activeLabelText = '';
+      for (const link of rpgLinks) {
+        const isMatch = link.dataset.rpgTarget === id;
+        link.dataset.active = isMatch ? 'true' : 'false';
+        if (isMatch) {
+          activeLabelText = link.dataset.rpgLabel || link.textContent?.trim() || id;
+        }
+      }
+      if (rpgActiveLabel && activeLabelText) {
+        rpgActiveLabel.textContent = activeLabelText;
       }
       if (id !== currentActiveId) {
         const shouldAnimate = currentActiveId !== '';
@@ -288,7 +615,8 @@ const items = [
       lockUntil = 0;
     };
 
-    const clickHandlers: Array<{ link: HTMLAnchorElement; fn: (e: MouseEvent) => void }> = [];
+    const clickHandlers: Array<{ el: HTMLElement; fn: (e: MouseEvent) => void }> = [];
+
     for (const link of navLinks) {
       const fn = (e: MouseEvent) => {
         const id = link.dataset.navTarget;
@@ -302,8 +630,55 @@ const items = [
         window.history.replaceState(null, '', `#${id}`);
       };
       link.addEventListener('click', fn);
-      clickHandlers.push({ link, fn });
+      clickHandlers.push({ el: link, fn });
     }
+
+    for (const link of rpgLinks) {
+      const fn = (e: MouseEvent) => {
+        const id = link.dataset.rpgTarget;
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        setRpgOpen(false);
+        lockUntil = Date.now() + 420;
+        setActive(id);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.replaceState(null, '', `#${id}`);
+      };
+      link.addEventListener('click', fn);
+      clickHandlers.push({ el: link, fn });
+    }
+
+    for (const link of rpgCloseLinks) {
+      const fn = () => {
+        setRpgOpen(false);
+      };
+      link.addEventListener('click', fn);
+      clickHandlers.push({ el: link, fn });
+    }
+
+    const onDockClick = () => {
+      setRpgOpen(!isRpgOpen);
+    };
+    if (rpgDock) {
+      rpgDock.addEventListener('click', onDockClick);
+      clickHandlers.push({ el: rpgDock, fn: onDockClick });
+    }
+
+    const onBackdropClick = () => {
+      setRpgOpen(false);
+    };
+    if (rpgBackdrop) {
+      rpgBackdrop.addEventListener('click', onBackdropClick);
+      clickHandlers.push({ el: rpgBackdrop, fn: onBackdropClick });
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isRpgOpen) {
+        setRpgOpen(false);
+      }
+    };
 
     let rafId = 0;
     const onScroll = () => {
@@ -315,6 +690,9 @@ const items = [
     };
 
     const onResize = () => {
+      if (window.innerWidth >= 768 && isRpgOpen) {
+        setRpgOpen(false);
+      }
       if (currentActiveId) {
         positionTraveler(currentActiveId, false);
       }
@@ -325,17 +703,24 @@ const items = [
     window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('wheel', releaseLock, { passive: true });
     window.addEventListener('touchstart', releaseLock, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
 
     w.__scrollSpyCleanup = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('wheel', releaseLock);
       window.removeEventListener('touchstart', releaseLock);
-      for (const { link, fn } of clickHandlers) {
-        link.removeEventListener('click', fn);
+      window.removeEventListener('keydown', onKeyDown);
+      for (const { el, fn } of clickHandlers) {
+        el.removeEventListener('click', fn);
       }
     };
 
+    setRpgOpen(false);
     computeState();
 
     // Re-center traveler once web fonts finish loading so measurements are exact
