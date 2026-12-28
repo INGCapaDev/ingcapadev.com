@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Warm Kindle tile background -->
+  <rect x="0" y="0" width="16" height="16" rx="3" fill="#161512" />
+  <!-- Subtle warm ember base -->
+  <rect x="3" y="13" width="10" height="1" fill="#3a2418" />
+  <!-- Crossed logs -->
+  <rect x="2" y="11" width="3" height="2" fill="#5c3a23" />
+  <rect x="5" y="12" width="6" height="2" fill="#462b19" />
+  <rect x="11" y="11" width="3" height="2" fill="#5c3a23" />
+  <rect x="4" y="11" width="8" height="1" fill="#73492c" />
+  <rect x="6" y="12" width="4" height="1" fill="#b45309" />
+  <!-- Warm pixel flame -->
+  <rect x="5" y="8" width="6" height="3" fill="#d95f18" />
+  <rect x="6" y="6" width="4" height="3" fill="#f58a1f" />
+  <rect x="7" y="4" width="2" height="2" fill="#f58a1f" />
+  <rect x="6" y="8" width="4" height="3" fill="#fbbf24" />
+  <rect x="7" y="7" width="2" height="2" fill="#fef08a" />
+  <rect x="7" y="9" width="2" height="2" fill="#fffbeb" />
+  <!-- Tiny rising ember spark -->
+  <rect x="10" y="4" width="1" height="1" fill="#fbbf24" />
+</svg>
