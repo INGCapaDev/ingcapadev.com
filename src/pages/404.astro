@@ -18,8 +18,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       data-state="idle"
       role="button"
       tabindex="0"
-      aria-label="Click or press Space to battle the 404 goblin"
-      class="arena-frame group rounded-lg border border-border bg-surface/35 px-4 py-6 cursor-pointer select-none transition-colors duration-150 hover:border-border-strong hover:bg-surface/50"
+      aria-label="Interactive pixel-art traveler and goblin 404 battle"
+      class="cursor-pointer select-none py-2 focus-visible:outline-1 focus-visible:outline-subtle"
     >
       <svg
         viewBox="0 0 120 44"
@@ -259,20 +259,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           <rect x="80" y="35" width="3" height="1" fill="#302018" />
         </g>
       </svg>
-
-      <div class="mt-4 flex items-center justify-between gap-3 font-mono text-[11px] text-subtle">
-        <span id="arena-status">a 404 goblin blocks the trail · click or press space</span>
-        <button
-          id="arena-rematch"
-          type="button"
-          class="hidden cursor-pointer rounded border border-border-strong bg-surface px-2 py-0.5 font-mono text-[11px] text-muted transition-colors hover:text-foreground"
-        >
-          rematch (r)
-        </button>
-      </div>
     </div>
 
-    <div class="mt-7">
+    <div class="mt-6">
       <h1
         transition:name="page-heading"
         class="text-[1.65rem] font-semibold leading-[1.25] tracking-[-0.015em] text-foreground"
@@ -280,7 +269,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         404
       </h1>
       <p class="mt-2 text-[0.95rem] leading-[1.7] text-muted">
-        this path wandered off the map. click the arena or press <kbd>space</kbd> to clear the way.
+        this path wandered off the map.
       </p>
 
       <nav aria-label="404 navigation" class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-subtle">
@@ -299,33 +288,81 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  @keyframes traveler-breathe {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-1px);
-    }
-  }
-
-  @keyframes sword-guard {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    50% {
-      transform: rotate(-4deg);
-    }
-  }
-
-  @keyframes goblin-taunt {
+  /* Continuous looping skirmish (traveler lunges, goblin dodges & taunts, repeats cleanly) */
+  @keyframes loop-traveler {
     0%,
     100% {
       transform: translate(0, 0);
     }
-    50% {
-      transform: translate(-1.5px, -2px);
+    14% {
+      transform: translate(0, -1px);
+    }
+    28% {
+      transform: translate(15px, -1px);
+    }
+    40% {
+      transform: translate(13px, 0);
+    }
+    56% {
+      transform: translate(0, 0);
+    }
+    76% {
+      transform: translate(-1px, -1px);
+    }
+  }
+
+  @keyframes loop-sword {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    20% {
+      transform: rotate(-16deg);
+    }
+    33% {
+      transform: rotate(32deg);
+    }
+    48% {
+      transform: rotate(2deg);
+    }
+    76% {
+      transform: rotate(-5deg);
+    }
+  }
+
+  @keyframes loop-slash {
+    0%,
+    25%,
+    44%,
+    100% {
+      opacity: 0;
+      transform: scale(0.8) translateX(-3px);
+    }
+    32% {
+      opacity: 0.85;
+      transform: scale(1) translateX(1px);
+    }
+  }
+
+  @keyframes loop-goblin {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    24% {
+      transform: translate(0, -1px);
+    }
+    35% {
+      transform: translate(9px, -3px);
+    }
+    48% {
+      transform: translate(6px, 0);
+    }
+    66% {
+      transform: translate(-5px, -2px);
+    }
+    82% {
+      transform: translate(0, 0);
     }
   }
 
@@ -339,45 +376,46 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     }
   }
 
-  @keyframes traveler-lunge {
+  /* Click / Space interactive clash burst (goblin stumbles back, then returns to loop) */
+  @keyframes clash-traveler {
     0% {
       transform: translateX(0);
     }
-    35% {
-      transform: translateX(22px);
+    32% {
+      transform: translateX(21px);
     }
-    65% {
-      transform: translateX(20px);
+    58% {
+      transform: translateX(18px);
     }
     100% {
-      transform: translateX(6px);
+      transform: translateX(0);
     }
   }
 
-  @keyframes sword-swing {
+  @keyframes clash-sword {
     0% {
-      transform: rotate(-16deg);
+      transform: rotate(-18deg);
     }
-    40% {
-      transform: rotate(36deg);
+    36% {
+      transform: rotate(38deg);
     }
     100% {
       transform: rotate(0deg);
     }
   }
 
-  @keyframes slash-flash {
+  @keyframes clash-slash {
     0% {
       opacity: 0;
       transform: scale(0.75) translateX(-4px);
     }
     28% {
       opacity: 1;
-      transform: scale(1.06) translateX(2px);
+      transform: scale(1.08) translateX(2px);
     }
     100% {
       opacity: 0;
-      transform: scale(1.12) translateX(5px);
+      transform: scale(1.14) translateX(5px);
     }
   }
 
@@ -400,51 +438,46 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     }
   }
 
-  @keyframes goblin-flee {
+  @keyframes clash-goblin {
     0% {
       transform: translate(0, 0);
       filter: brightness(1);
-      opacity: 1;
     }
-    18% {
-      transform: translate(5px, -3px);
-      filter: brightness(2.2);
-      opacity: 1;
+    20% {
+      transform: translate(11px, -4px);
+      filter: brightness(2.1);
     }
-    34% {
-      transform: translate(9px, 0);
+    45% {
+      transform: translate(13px, 0);
       filter: brightness(1);
-      opacity: 1;
+    }
+    75% {
+      transform: translate(4px, -2px);
+      filter: brightness(1);
     }
     100% {
-      transform: translate(56px, -2px);
+      transform: translate(0, 0);
       filter: brightness(1);
-      opacity: 0;
-    }
-  }
-
-  @keyframes dropped-sign-in {
-    0% {
-      opacity: 0;
-      transform: translateY(-4px) rotate(14deg);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) rotate(14deg);
     }
   }
 
   #arena-404 .arena-traveler {
-    animation: traveler-breathe 2.2s ease-in-out infinite;
+    animation: loop-traveler 3.2s ease-in-out infinite;
   }
 
   #arena-404 .arena-sword {
     transform-origin: 35px 28px;
-    animation: sword-guard 2.2s ease-in-out infinite;
+    animation: loop-sword 3.2s ease-in-out infinite;
   }
 
   #arena-404 .arena-goblin {
-    animation: goblin-taunt 1.4s ease-in-out infinite;
+    animation: loop-goblin 3.2s ease-in-out infinite;
+  }
+
+  #arena-404 .arena-slash {
+    transform-origin: 60px 22px;
+    animation: loop-slash 3.2s ease-out infinite;
+    pointer-events: none;
   }
 
   #arena-404 .spark-a {
@@ -455,71 +488,48 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     animation: spark-shimmer 2.1s ease-in-out 1s infinite;
   }
 
-  #arena-404 .arena-slash,
   #arena-404 .arena-dmg,
   #arena-404 .arena-dropped-sign {
     opacity: 0;
     pointer-events: none;
   }
 
-  #arena-404 .arena-slash {
-    transform-origin: 60px 22px;
+  #arena-404[data-state='clash'] .arena-traveler {
+    animation: clash-traveler 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  #arena-404[data-state='attacking'] .arena-traveler {
-    animation: traveler-lunge 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  #arena-404[data-state='clash'] .arena-sword {
+    animation: clash-sword 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  #arena-404[data-state='attacking'] .arena-sword {
-    animation: sword-swing 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  #arena-404[data-state='clash'] .arena-slash {
+    animation: clash-slash 400ms ease-out 70ms forwards;
   }
 
-  #arena-404[data-state='attacking'] .arena-slash {
-    animation: slash-flash 380ms ease-out 90ms forwards;
+  #arena-404[data-state='clash'] .arena-dmg {
+    animation: dmg-pop 680ms ease-out 100ms forwards;
   }
 
-  #arena-404[data-state='attacking'] .arena-dmg {
-    animation: dmg-pop 680ms ease-out 120ms forwards;
-  }
-
-  #arena-404[data-state='attacking'] .arena-goblin {
-    animation: goblin-flee 620ms ease-in 120ms forwards;
-  }
-
-  #arena-404[data-state='attacking'] .goblin-sign {
-    opacity: 0;
-    transition: opacity 80ms ease 140ms;
-  }
-
-  #arena-404[data-state='defeated'] .arena-traveler {
-    transform: translateX(6px);
-    animation: traveler-breathe 2.6s ease-in-out infinite;
-  }
-
-  #arena-404[data-state='defeated'] .arena-goblin {
-    opacity: 0;
-    animation: none;
-  }
-
-  #arena-404[data-state='defeated'] .arena-dropped-sign {
-    opacity: 1;
-    animation: dropped-sign-in 240ms ease-out forwards;
+  #arena-404[data-state='clash'] .arena-goblin {
+    animation: clash-goblin 680ms ease-out 90ms forwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
     #arena-404 .arena-traveler,
     #arena-404 .arena-sword,
     #arena-404 .arena-goblin,
+    #arena-404 .arena-slash,
     #arena-404 .spark-a,
     #arena-404 .spark-b,
-    #arena-404[data-state='attacking'] .arena-traveler,
-    #arena-404[data-state='attacking'] .arena-sword,
-    #arena-404[data-state='attacking'] .arena-slash,
-    #arena-404[data-state='attacking'] .arena-dmg,
-    #arena-404[data-state='attacking'] .arena-goblin,
-    #arena-404[data-state='defeated'] .arena-traveler,
-    #arena-404[data-state='defeated'] .arena-dropped-sign {
+    #arena-404[data-state='clash'] .arena-traveler,
+    #arena-404[data-state='clash'] .arena-sword,
+    #arena-404[data-state='clash'] .arena-slash,
+    #arena-404[data-state='clash'] .arena-dmg,
+    #arena-404[data-state='clash'] .arena-goblin {
       animation: none;
+    }
+    #arena-404 .arena-slash {
+      opacity: 0;
     }
   }
 </style>
@@ -527,9 +537,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 <script>
   function initArena404() {
     const arena = document.getElementById('arena-404');
-    const status = document.getElementById('arena-status');
-    const rematchBtn = document.getElementById('arena-rematch');
-    if (!arena || !status || !rematchBtn) return;
+    if (!arena) return;
 
     const w = window as unknown as {
       __arena404Cleanup?: () => void;
@@ -538,78 +546,50 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       w.__arena404Cleanup();
     }
 
-    let attackTimer = 0;
+    let clashTimer = 0;
 
-    function clearTimer() {
-      if (attackTimer) {
-        window.clearTimeout(attackTimer);
-        attackTimer = 0;
-      }
-    }
-
-    function strike() {
-      const state = arena!.dataset.state;
-      if (state !== 'idle') return;
-
+    function triggerClash() {
       const reducedMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
 
-      if (reducedMotion) {
-        arena!.dataset.state = 'defeated';
-        status!.textContent = 'goblin defeated · the path is clear';
-        rematchBtn!.classList.remove('hidden');
-        return;
+      if (clashTimer) {
+        window.clearTimeout(clashTimer);
+        clashTimer = 0;
       }
 
-      arena!.dataset.state = 'attacking';
-      status!.textContent = 'striking the 404 goblin…';
-
-      clearTimer();
-      attackTimer = window.setTimeout(() => {
-        arena!.dataset.state = 'defeated';
-        status!.textContent = 'goblin defeated · the path is clear';
-        rematchBtn!.classList.remove('hidden');
-        attackTimer = 0;
-      }, 640);
-    }
-
-    function reset(e?: Event) {
-      e?.stopPropagation();
-      clearTimer();
       arena!.dataset.state = 'idle';
-      status!.textContent = 'a 404 goblin blocks the trail · click or press space';
-      rematchBtn!.classList.add('hidden');
+      // Restart animation cleanly if clicked rapidly
+      void arena!.offsetWidth;
+      arena!.dataset.state = 'clash';
+
+      clashTimer = window.setTimeout(() => {
+        arena!.dataset.state = 'idle';
+        clashTimer = 0;
+      }, 720);
     }
 
-    const onArenaClick = () => strike();
-    const onRematchClick = (e: MouseEvent) => reset(e);
+    const onArenaClick = () => triggerClash();
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
         return;
       }
-      if (e.code === 'Space') {
+      if (e.code === 'Space' || (e.key === 'Enter' && target === arena)) {
         e.preventDefault();
-        strike();
-      } else if (e.key === 'r' || e.key === 'R') {
-        if (arena!.dataset.state === 'defeated') {
-          e.preventDefault();
-          reset();
-        }
-      } else if (e.key === 'Enter' && target === arena) {
-        e.preventDefault();
-        strike();
+        triggerClash();
       }
     };
 
     arena.addEventListener('click', onArenaClick);
-    rematchBtn.addEventListener('click', onRematchClick);
     window.addEventListener('keydown', onKeyDown);
 
     const cleanup = () => {
-      clearTimer();
+      if (clashTimer) {
+        window.clearTimeout(clashTimer);
+        clashTimer = 0;
+      }
       arena.removeEventListener('click', onArenaClick);
-      rematchBtn.removeEventListener('click', onRematchClick);
       window.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('astro:before-swap', cleanup);
     };
