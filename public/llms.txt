@@ -7,8 +7,8 @@
 - Now page (current focus): https://ingcapadev.com/now
 - Printable CV / Resume: https://cv.ingcapadev.com/
 - Technical Blog (EN/ES): https://blog.ingcapadev.com/ (RSS: https://blog.ingcapadev.com/rss.xml)
-- GitHub: https://github.com/ingcapadev
 - LinkedIn: https://www.linkedin.com/in/ingcapadev/
+- GitHub: https://github.com/ingcapadev
 - Contact: ingcapadev@gmail.com
 
 ## About
@@ -17,10 +17,10 @@ Alvaro Capaceta (`Alvaro Capaceta Magallanes`, publicly known as `ingcapadev`) i
 
 ## Work Experience
 
-- **PiSA Farmacéutica** *(DaCodes)* — Full-Stack Developer · Agentic Development (Dec 2026 – Present, Guadalajara · Remote). Building full-stack web and data systems with agentic development workflows across React, Node.js, PostgreSQL, Google Cloud Platform (GCP), and BigQuery.
-- **NutriFlex** (https://app.nutriflex.fit) — Founding Frontend Tech Lead (Dec 2024 – Present, Berlin · Remote). First frontend hire; took the flagship web application from concept to production and led a team of 4 frontend engineers. Architected a Domain-Driven Design (DDD) frontend with React, TypeScript, TanStack Query & Router, Zod, Vite, Vitest, and a Figma-backed Tailwind + Storybook design system, plus Partners, Affiliates, and Admin portals with Stripe billing.
-- **Voltz** — Lead Growth Software Engineer (Jul 2025 – Nov 2026) & Full-Stack Developer (Oct 2023 – Aug 2025, Guadalajara · Remote). Led technical growth strategy and e-commerce systems for Mexico's electrical materials marketplace. Built an experimentation framework (+15% conversion, +25% feature adoption, +$120k USD/yr revenue, -$10k/yr ops cost), automated 20+ manual workflows (~15 hrs/week saved, +30% efficiency), and architected AI-powered recommendations (+8% AOV), checkout/quoting redesigns, and Firebase/Hono analytics APIs.
-- **Luthor Solutions** — Web Developer (Jun 2023 – Jul 2025, Guadalajara · Remote). Built NestJS APIs and microservices (Neo4j, SQL, Firebase, SQLite; +15% API response speed), Cloudflare R2 storage, and responsive React, Next.js & Tailwind applications (+25% engagement).
+- **PiSA Farmacéutica** *(DaCodes)* — Full-Stack Developer · Agentic Development (Dec 2026 – Present, Remote). Building full-stack web and data systems with agentic development workflows across React, Node.js, PostgreSQL, Google Cloud Platform (GCP), and BigQuery.
+- **NutriFlex** (https://app.nutriflex.fit) — Founding Frontend Tech Lead (Dec 2024 – Present, Remote). First frontend hire; took the flagship web application from concept to production and led a team of 4 frontend engineers. Architected a Domain-Driven Design (DDD) frontend with React, TypeScript, TanStack Query & Router, Zod, Vite, Vitest, and a Figma-backed Tailwind + Storybook design system, plus Partners, Affiliates, and Admin portals with Stripe billing.
+- **Voltz** — Lead Growth Software Engineer (Jul 2025 – Nov 2026) & Full-Stack Developer (Oct 2023 – Aug 2025, Remote). Led technical growth strategy and e-commerce systems for Mexico's electrical materials marketplace. Built an experimentation framework (+15% conversion, +25% feature adoption, +$120k USD/yr revenue, -$10k/yr ops cost), automated 20+ manual workflows (~15 hrs/week saved, +30% efficiency), and architected AI-powered recommendations (+8% AOV), checkout/quoting redesigns, and Firebase/Hono analytics APIs.
+- **Luthor Solutions** — Web Developer (Jun 2023 – Jul 2025, Remote). Built NestJS APIs and microservices (Neo4j, SQL, Firebase, SQLite; +15% API response speed), Cloudflare R2 storage, and responsive React, Next.js & Tailwind applications (+25% engagement).
 
 ## Featured Projects
 
