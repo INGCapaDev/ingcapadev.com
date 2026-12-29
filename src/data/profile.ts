@@ -48,8 +48,8 @@ export interface ProfileContent {
   email: string;
   timezone: string;
   links: {
-    github: string;
     linkedin: string;
+    github: string;
     cv: string;
     blog: string;
     ai: string;
@@ -60,8 +60,8 @@ export interface ProfileContent {
 }
 
 const SHARED_LINKS = {
-  github: 'https://github.com/ingcapadev',
   linkedin: 'https://www.linkedin.com/in/ingcapadev/',
+  github: 'https://github.com/ingcapadev',
   cv: 'https://cv.ingcapadev.com',
   blog: 'https://blog.ingcapadev.com',
   ai: 'https://ai.ingcapadev.com',
