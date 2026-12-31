@@ -13,7 +13,7 @@ import { profileByLang } from '@/data/profile';
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { fetchGithubHeatmap } from '@/lib/github';
+import { loadActivityHeatmap } from '@/lib/github';
 import { fetchWritingPosts } from '@/lib/rss';
 
 interface Props {
@@ -25,7 +25,7 @@ const t = useTranslations(lang);
 const profile = profileByLang[lang];
 
 const [heatmap, posts] = await Promise.all([
-  fetchGithubHeatmap('ingcapadev', lang, 26),
+  loadActivityHeatmap('ingcapadev', lang, 26),
   fetchWritingPosts(lang, 8),
 ]);
 ---
