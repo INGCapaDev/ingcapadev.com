@@ -107,44 +107,43 @@ const personLd = {
 };
 
 function buildPageLd(kind: Exclude<PageKind, 'not-found'>) {
-  if (kind === 'article') {
-    return {
-      '@type': 'Article',
-      '@id': `${canonicalUrl}#article`,
-      url: canonicalUrl,
-      headline: title,
-      description,
-      inLanguage: lang,
-      isPartOf: { '@id': WEBSITE_ID },
-      author: { '@id': PERSON_ID },
-      publisher: { '@id': PERSON_ID },
-      mainEntityOfPage: canonicalUrl,
-    };
+  switch (kind) {
+    case 'article':
+      return {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        url: canonicalUrl,
+        headline: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        author: { '@id': PERSON_ID },
+        publisher: { '@id': PERSON_ID },
+        mainEntityOfPage: canonicalUrl,
+      };
+    case 'webpage':
+      return {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': PERSON_ID },
+      };
+    case 'profile':
+      return {
+        '@type': 'ProfilePage',
+        '@id': `${canonicalUrl}#profilepage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntity: { '@id': PERSON_ID },
+      };
   }
-
-  if (kind === 'webpage') {
-    return {
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: title,
-      description,
-      inLanguage: lang,
-      isPartOf: { '@id': WEBSITE_ID },
-      about: { '@id': PERSON_ID },
-    };
-  }
-
-  return {
-    '@type': 'ProfilePage',
-    '@id': `${canonicalUrl}#profilepage`,
-    url: canonicalUrl,
-    name: title,
-    description,
-    inLanguage: lang,
-    isPartOf: { '@id': WEBSITE_ID },
-    mainEntity: { '@id': PERSON_ID },
-  };
 }
 
 const jsonLd =
@@ -204,10 +203,10 @@ const jsonLd =
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="ingcapadev" />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:locale:alternate" content={ogAltLocale} />
+    {!isNotFound && <meta property="og:locale:alternate" content={ogAltLocale} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!isNotFound && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:secure_url" content={ogImageUrl} />
     <meta property="og:image:type" content="image/png" />
