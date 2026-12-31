@@ -6,15 +6,19 @@ import type { Lang } from '@/i18n/ui';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import '@/styles/global.css';
 
+type PageKind = 'profile' | 'webpage' | 'article' | 'not-found';
+
 interface Props {
   title: string;
   description: string;
   lang: Lang;
+  kind: PageKind;
   canonicalPath?: string;
   altPath?: string;
 }
 
-const { title, description, lang, canonicalPath, altPath: altPathProp } = Astro.props;
+const { title, description, lang, kind, canonicalPath, altPath: altPathProp } = Astro.props;
+const isNotFound = kind === 'not-found';
 const siteOrigin = Astro.site ?? Astro.url;
 const resolvedCanonicalPath = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = new URL(resolvedCanonicalPath, siteOrigin).toString();
@@ -25,85 +29,130 @@ const defaultUrl = new URL(defaultPath, siteOrigin).toString();
 const ogImageUrl = new URL('/og/og-image.png', siteOrigin).toString();
 const ogLocale = lang === 'en' ? 'en_US' : 'es_MX';
 const ogAltLocale = lang === 'en' ? 'es_MX' : 'en_US';
+const ogTypeByKind = {
+  profile: 'profile',
+  webpage: 'website',
+  article: 'article',
+  'not-found': 'website',
+} as const;
+const ogType = ogTypeByKind[kind];
+const robots = isNotFound ? 'noindex, follow' : 'index, follow';
 const ogImageAlt =
   lang === 'en'
     ? 'Alvaro Capaceta (ingcapadev) — full-stack & agentic developer in Mazatlán, MX'
     : 'Alvaro Capaceta (ingcapadev) — desarrollador full-stack y agéntico en Mazatlán, MX';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': 'https://ingcapadev.com/#website',
-      url: 'https://ingcapadev.com/',
-      name: 'ingcapadev',
-      alternateName: 'Alvaro Capaceta',
-      inLanguage: ['en', 'es'],
-      publisher: { '@id': 'https://ingcapadev.com/#person' },
-    },
-    {
-      '@type': 'ProfilePage',
-      '@id': `${canonicalUrl}#profilepage`,
-      url: canonicalUrl,
-      name: title,
-      description,
-      inLanguage: lang,
-      isPartOf: { '@id': 'https://ingcapadev.com/#website' },
-      mainEntity: { '@id': 'https://ingcapadev.com/#person' },
-    },
-    {
-      '@type': 'Person',
-      '@id': 'https://ingcapadev.com/#person',
-      name: 'Alvaro Capaceta',
-      alternateName: ['ingcapadev', 'INGCapaDev', 'Alvaro Capaceta Magallanes'],
-      url: 'https://ingcapadev.com/',
-      image: ogImageUrl,
-      email: 'mailto:ingcapadev@gmail.com',
-      jobTitle: 'Full-Stack & Agentic Software Engineer',
-      description:
-        'Full-stack software engineer focused on backend systems, frontend architecture, and human-in-the-loop agentic development.',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Mazatlán',
-        addressRegion: 'Sinaloa',
-        addressCountry: 'MX',
-      },
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Universidad Politécnica de Sinaloa',
-      },
-      knowsLanguage: ['en', 'es'],
-      knowsAbout: [
-        'Full-Stack Development',
-        'Agentic Development',
-        'TypeScript',
-        'React',
-        'Node.js',
-        'NestJS',
-        'Go',
-        'Neo4j',
-        'PostgreSQL',
-        'Google BigQuery',
-        'Domain-Driven Design',
-        'Astro',
-        'Cloudflare',
-      ],
-      worksFor: [
-        { '@type': 'Organization', name: 'PiSA Farmacéutica' },
-        { '@type': 'Organization', name: 'NutriFlex', url: 'https://app.nutriflex.fit' },
-      ],
-      sameAs: [
-        'https://www.linkedin.com/in/ingcapadev/',
-        'https://github.com/ingcapadev',
-        'https://blog.ingcapadev.com',
-        'https://cv.ingcapadev.com',
-        'https://ai.ingcapadev.com',
-        'https://wallet.ingcapadev.com',
-      ],
-    },
+const WEBSITE_ID = 'https://ingcapadev.com/#website';
+const PERSON_ID = 'https://ingcapadev.com/#person';
+
+const websiteLd = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  url: 'https://ingcapadev.com/',
+  name: 'ingcapadev',
+  alternateName: 'Alvaro Capaceta',
+  inLanguage: ['en', 'es'],
+  publisher: { '@id': PERSON_ID },
+};
+
+const personLd = {
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: 'Alvaro Capaceta',
+  alternateName: ['ingcapadev', 'INGCapaDev', 'Alvaro Capaceta Magallanes'],
+  url: 'https://ingcapadev.com/',
+  image: ogImageUrl,
+  email: 'mailto:ingcapadev@gmail.com',
+  jobTitle: 'Full-Stack & Agentic Software Engineer',
+  description:
+    'Full-stack software engineer focused on backend systems, frontend architecture, and human-in-the-loop agentic development.',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Mazatlán',
+    addressRegion: 'Sinaloa',
+    addressCountry: 'MX',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad Politécnica de Sinaloa',
+  },
+  knowsLanguage: ['en', 'es'],
+  knowsAbout: [
+    'Full-Stack Development',
+    'Agentic Development',
+    'TypeScript',
+    'React',
+    'Node.js',
+    'NestJS',
+    'Go',
+    'Neo4j',
+    'PostgreSQL',
+    'Google BigQuery',
+    'Domain-Driven Design',
+    'Astro',
+    'Cloudflare',
+  ],
+  worksFor: [
+    { '@type': 'Organization', name: 'PiSA Farmacéutica' },
+    { '@type': 'Organization', name: 'NutriFlex', url: 'https://app.nutriflex.fit' },
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/ingcapadev/',
+    'https://github.com/ingcapadev',
+    'https://blog.ingcapadev.com',
+    'https://cv.ingcapadev.com',
+    'https://ai.ingcapadev.com',
+    'https://wallet.ingcapadev.com',
   ],
 };
+
+function buildPageLd(kind: Exclude<PageKind, 'not-found'>) {
+  switch (kind) {
+    case 'article':
+      return {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        url: canonicalUrl,
+        headline: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        author: { '@id': PERSON_ID },
+        publisher: { '@id': PERSON_ID },
+        mainEntityOfPage: canonicalUrl,
+      };
+    case 'webpage':
+      return {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': PERSON_ID },
+      };
+    case 'profile':
+      return {
+        '@type': 'ProfilePage',
+        '@id': `${canonicalUrl}#profilepage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntity: { '@id': PERSON_ID },
+      };
+  }
+}
+
+const jsonLd =
+  kind === 'not-found'
+    ? null
+    : {
+        '@context': 'https://schema.org',
+        '@graph': [websiteLd, buildPageLd(kind), personLd],
+      };
 ---
 
 <!doctype html>
@@ -114,10 +163,16 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Alvaro Capaceta" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang={lang === 'en' ? 'es' : 'en'} href={altUrl} />
-    <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+    <meta name="robots" content={robots} />
+    {
+      !isNotFound && (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <link rel="alternate" hreflang={lang === 'en' ? 'es' : 'en'} href={altUrl} />
+          <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+        </>
+      )
+    }
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -145,13 +200,13 @@ const jsonLd = {
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe4" />
 
     <!-- OpenGraph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="ingcapadev" />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:locale:alternate" content={ogAltLocale} />
+    {!isNotFound && <meta property="og:locale:alternate" content={ogAltLocale} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!isNotFound && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:secure_url" content={ogImageUrl} />
     <meta property="og:image:type" content="image/png" />
@@ -167,7 +222,11 @@ const jsonLd = {
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    {
+      jsonLd && (
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+      )
+    }
     <ClientRouter />
 
     <script is:inline>

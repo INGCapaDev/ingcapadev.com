@@ -30,7 +30,12 @@ const [heatmap, posts] = await Promise.all([
 ]);
 ---
 
-<BaseLayout title={t('meta.title')} description={t('meta.description')} lang={lang}>
+<BaseLayout
+  title={t('meta.title')}
+  description={t('meta.description')}
+  lang={lang}
+  kind="profile"
+>
   <TopAtmosphere />
 
   <main class="mx-auto w-full max-w-[var(--max-width-reading)] px-5">
