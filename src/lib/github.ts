@@ -47,6 +47,7 @@ const MONTHS: Record<Lang, string[]> = {
 const BACKUP_SNAPSHOT_URL = 'https://ingcapadev.com/activity-snapshot.json';
 const REQUEST_TIMEOUT_MS = 6000;
 const BACKUP_TIMEOUT_MS = 3000;
+const MAX_SNAPSHOT_ENTRIES = 400;
 
 const snapshotCache = new Map<string, Promise<LoadedActivitySnapshot | null>>();
 
@@ -64,7 +65,7 @@ function parseEntries(value: unknown): ActivitySnapshotEntry[] | null {
     if (typeof item !== 'object' || item === null || Array.isArray(item)) return null;
     const { date, count } = item as Record<string, unknown>;
     if (typeof date !== 'string' || !isValidIsoDate(date)) return null;
-    if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) return null;
+    if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) return null;
     entries.push({ date, count });
   }
 
@@ -75,14 +76,31 @@ function parseEntries(value: unknown): ActivitySnapshotEntry[] | null {
   return entries;
 }
 
+function hasConsecutiveDates(entries: ActivitySnapshotEntry[]): boolean {
+  for (let i = 1; i < entries.length; i++) {
+    const previous = new Date(`${entries[i - 1].date}T00:00:00Z`).getTime();
+    const current = new Date(`${entries[i].date}T00:00:00Z`).getTime();
+    if (current - previous !== 86400000) return false;
+  }
+  return true;
+}
+
 function parseSnapshot(value: unknown): ActivitySnapshot | null {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
 
   const { updatedAt, entries } = value as Record<string, unknown>;
-  if (typeof updatedAt !== 'string' || !Number.isFinite(Date.parse(updatedAt))) return null;
+  if (
+    typeof updatedAt !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(updatedAt)
+  ) {
+    return null;
+  }
+  const updatedDate = new Date(updatedAt);
+  if (Number.isNaN(updatedDate.getTime()) || updatedDate.toISOString() !== updatedAt) return null;
 
   const parsedEntries = parseEntries(entries);
-  if (!parsedEntries) return null;
+  if (!parsedEntries || parsedEntries.length > MAX_SNAPSHOT_ENTRIES) return null;
+  if (!hasConsecutiveDates(parsedEntries)) return null;
 
   return { updatedAt, entries: parsedEntries };
 }
