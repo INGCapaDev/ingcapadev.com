@@ -68,6 +68,46 @@ const SHARED_LINKS = {
   wallet: 'https://wallet.ingcapadev.com/',
 } as const;
 
+export const readingFacts = [
+  { title: 'why we sleep', author: 'matthew walker' },
+  { title: 'the shadow of the gods', author: 'john gwynne' },
+] as const;
+
+export const tinkeringFacts = [
+  {
+    en: {
+      detail: 'ideas to build my software agency website, devbalo',
+      compact: 'devbalo',
+    },
+    es: {
+      detail: 'ideas para construir el sitio web de mi agencia de software, devbalo',
+      compact: 'devbalo',
+    },
+  },
+  {
+    en: {
+      detail: 'learning to build rpg games with go',
+      compact: 'go rpgs',
+    },
+    es: {
+      detail: 'aprendiendo a construir juegos rpg con go',
+      compact: 'rpgs en go',
+    },
+  },
+] as const;
+
+export const nowGroupLabels = {
+  reading: { en: 'reading', es: 'leyendo' },
+  tinkering: { en: 'tinkering', es: 'explorando' },
+} as const;
+
+const readingItems = readingFacts.map(({ title, author }) => `${title} — ${author}`);
+
+const tinkeringItems: Record<Lang, string[]> = {
+  en: tinkeringFacts.map((fact) => fact.en.detail),
+  es: tinkeringFacts.map((fact) => fact.es.detail),
+};
+
 export const profileByLang: Record<Lang, ProfileContent> = {
   en: {
     name: 'Alvaro Capaceta',
@@ -357,22 +397,16 @@ export const nowByLang: Record<Lang, NowContent> = {
         ],
       },
       {
-        label: 'reading',
-        items: [
-          'why we sleep — matthew walker',
-          'the shadow of the gods — john gwynne',
-        ],
+        label: nowGroupLabels.reading.en,
+        items: readingItems,
       },
       {
         label: 'playing',
         items: ['pokémon pokopia', 'gta vi'],
       },
       {
-        label: 'tinkering',
-        items: [
-          'ideas to build my software agency website, devbalo',
-          'learning to build rpg games with go',
-        ],
+        label: nowGroupLabels.tinkering.en,
+        items: tinkeringItems.en,
       },
       {
         label: 'watching',
@@ -393,22 +427,16 @@ export const nowByLang: Record<Lang, NowContent> = {
         ],
       },
       {
-        label: 'leyendo',
-        items: [
-          'why we sleep — matthew walker',
-          'the shadow of the gods — john gwynne',
-        ],
+        label: nowGroupLabels.reading.es,
+        items: readingItems,
       },
       {
         label: 'jugando',
         items: ['pokémon pokopia', 'gta vi'],
       },
       {
-        label: 'explorando',
-        items: [
-          'ideas para construir el sitio web de mi agencia de software, devbalo',
-          'aprendiendo a construir juegos rpg con go',
-        ],
+        label: nowGroupLabels.tinkering.es,
+        items: tinkeringItems.es,
       },
       {
         label: 'viendo',

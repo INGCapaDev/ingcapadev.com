@@ -1,4 +1,5 @@
 ---
+import { nowGroupLabels, readingFacts, tinkeringFacts } from '@/data/profile';
 import type { Lang } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
 
@@ -10,10 +11,10 @@ interface Props {
 const { lang, cvUrl } = Astro.props;
 const t = useTranslations(lang);
 const nowUrl = lang === 'en' ? '/now' : '/es/now';
-const whisper =
-  lang === 'en'
-    ? 'reading: why we sleep & the shadow of the gods · tinkering: go rpgs & devbalo'
-    : 'leyendo: why we sleep y the shadow of the gods · explorando: rpgs en go y devbalo';
+const join = lang === 'en' ? ' & ' : ' y ';
+const reading = readingFacts.map(({ title }) => title).join(join);
+const tinkering = tinkeringFacts.map((fact) => fact[lang].compact).reverse().join(join);
+const whisper = `${nowGroupLabels.reading[lang]}: ${reading} · ${nowGroupLabels.tinkering[lang]}: ${tinkering}`;
 const motto = lang === 'en' ? 'ai executes. the human directs.' : 'la ia ejecuta. el humano dirige.';
 ---
 
