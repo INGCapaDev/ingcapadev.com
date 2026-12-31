@@ -1,39 +1,56 @@
+<div align="center">
+
 # 🕯️ ingcapadev.com
 
-Minimalist personal website for Alvaro Capaceta (`ingcapadev`), built as a quiet reading surface separate from my printable resume ([cv.ingcapadev.com](https://cv.ingcapadev.com)). Warm Kindle dark and paper light palettes, keyboard-first navigation, subtle pixel-art craft, and 100% static output.
+**My little corner of the internet.**
 
-**Live:** [ingcapadev.com](https://ingcapadev.com) · [ingcapadev.com/es](https://ingcapadev.com/es) · [ingcapadev.com/now](https://ingcapadev.com/now)
+A minimalist, keyboard-first personal website where I share what I do, what I build, what I write, and what I'm up to right now.
 
-## Preview
+Built with Astro and Tailwind CSS, inspired by warm paper, quiet terminals, and a little bit of pixel art.
 
-![Desktop dark mode preview](docs/images/desktop-dark.webp)
+[**Visit the site →**](https://ingcapadev.com) · [Español](https://ingcapadev.com/es/) · [Now](https://ingcapadev.com/now) · [Blog](https://blog.ingcapadev.com) · [Resume](https://cv.ingcapadev.com)
 
-<details>
-<summary>Light mode preview</summary>
+</div>
 
-![Desktop light mode preview](docs/images/desktop-light.webp)
+## 🥃 Preview
 
-</details>
+![Homepage in dark mode](docs/images/desktop-dark.webp)
 
-<details>
-<summary>Mobile preview</summary>
+<table>
+  <tr>
+    <th width="50%">Light mode</th>
+    <th width="50%">Command palette</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/desktop-light.webp" alt="Homepage in light mode" /></td>
+    <td><img src="docs/images/command-palette.webp" alt="Command palette with keyboard shortcuts" /></td>
+  </tr>
+  <tr>
+    <th>Mobile</th>
+    <th>Mobile navigation</th>
+  </tr>
+  <tr>
+    <td align="center"><img width="260" src="docs/images/mobile.webp" alt="Mobile homepage in dark mode" /></td>
+    <td align="center"><img width="260" src="docs/images/mobile-navigation.webp" alt="Mobile navigation menu open" /></td>
+  </tr>
+</table>
 
-<img src="docs/images/mobile.webp" alt="Mobile dark mode preview" width="390" />
+## 🔥 Features
 
-</details>
+- ⌨️ **Keyboard-first** — Command palette, shortcuts and Vim-like navigation.
+- 🕯️ **Warm themes** — Kindle-inspired dark mode and soft paper light mode.
+- 🌎 **Bilingual** — English and Spanish.
+- 👾 **Pixel art** — Handcrafted animations and small interactive details.
+- 📊 **GitHub activity** — Contribution heatmap updated at build time.
+- ✍️ **Latest writing** — Recent articles from my [personal blog](https://blog.ingcapadev.com).
+- 📍 **Now page** — What I'm currently working on and exploring.
+- 📱 **Responsive** — Desktop and mobile navigation.
+- 🔍 **SEO-friendly** — Sitemap, Open Graph and structured data.
+- ⚡ **Fully static** — Built with Astro, Tailwind CSS and TypeScript.
 
-## Features
+## 🚀 Run locally
 
-- **Warm dual themes** — Kindle sepia charcoal dark mode (default) and warm paper light mode with a 130ms GPU opacity crossfade (`t`).
-- **Keyboard-first** — `hotkeypad` command palette (`⌘K` / `:`), single-key shortcuts (`1`–`5`, `n`, `t`, `l`, `c`), and Vim motions (`j` / `k` / `gg` / `G`).
-- **Subtle pixel-art craft** — Animated campfire/coffee companion, walking cloaked traveler on desktop nav, native swipeable mobile drawer, bespoke project emblems, and an interactive looping 404 battle.
-- **Bilingual EN / ES** — Full `/` and `/es/` routes (`/now`, `/projects/aura-series`) with native Astro View Transitions (`<ClientRouter />`).
-- **Build-time feeds & SEO** — Calm GitHub contribution heatmap, blog RSS (`blog.ingcapadev.com/rss.xml`), OpenGraph `1200×630` card, `Person`/`ProfilePage` JSON-LD, and [`/llms.txt`](https://ingcapadev.com/llms.txt).
-- **100% static** — Astro 5, Tailwind CSS v4, self-hosted `Inter` + `Geist Mono`, zero backend runtime.
-
-## Run locally
-
-Prerequisites: [Bun](https://bun.sh/) (or Node.js `>= 22`).
+You'll need [Bun](https://bun.sh/) and Node.js 22 or later.
 
 ```bash
 git clone https://github.com/INGCapaDev/ingcapadev.com.git
@@ -42,22 +59,23 @@ bun install
 bun run dev
 ```
 
-Open `http://localhost:4321` in your browser.
+Open [http://localhost:4321](http://localhost:4321) in your browser.
 
 | Command | Description |
 | --- | --- |
-| `bun run dev` | Start the local Astro dev server |
-| `bun run build` | Type-check (`astro check`) and build static output to `dist/` |
-| `bun run preview` | Preview the production static build locally |
-| `bun run check` | Run Astro & TypeScript diagnostics |
+| `bun run dev` | Start the development server |
+| `bun run build` | Check types and build the site to `dist/` |
+| `bun run preview` | Preview the production build locally |
+| `bun run check` | Run Astro and TypeScript diagnostics |
 
-## Deployment
+## ☁️ Deployment
 
-Deployed statically on **Cloudflare Pages** via Git integration (`bun run build` → `dist/`):
+Cloudflare Pages runs `bun run build` and publishes `dist/`. A scheduled GitHub Actions workflow triggers a rebuild roughly every three days to refresh contributions and blog posts.
 
-- **Environment variables:** see `.env.example` (`GITHUB_TOKEN` for live GraphQL GitHub contributions at build time; `BLOG_RSS_URL` optional override).
-- **Scheduled refresh:** `.github/workflows/scheduled-rebuild.yml` triggers a Cloudflare Pages Deploy Hook (`CF_PAGES_DEPLOY_HOOK_URL`) every 3 days to keep the GitHub heatmap and recent blog posts fresh.
+- `GITHUB_TOKEN` — Fetch contributions from GitHub's GraphQL API.
+- `BLOG_RSS_URL` — Override the default blog feed (optional).
+- `CF_PAGES_DEPLOY_HOOK_URL` — GitHub Actions secret for scheduled rebuilds.
 
-## License
+## 📃 License
 
 No open-source license has been selected yet. Feel free to browse the code for inspiration; please do not republish the personal content or branding as your own.
