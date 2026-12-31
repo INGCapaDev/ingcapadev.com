@@ -1,44 +1,24 @@
-# personal-website (`ingcapadev.com`) — Context & Design Guide
+# ingcapadev.com
 
-Personal website for **Alvaro Capaceta (`ingcapadev`)**, distinct from his formal printable CV which moves to `cv.ingcapadev.com` (repo: `minimalist-resume`).
+## Scope and content
 
-## Brand, Taste & Aesthetic Direction
+- Keep the personal site distinct from the printable résumé (`cv.ingcapadev.com`) and the blog (`blog.ingcapadev.com`). Link to those sites rather than duplicating their content.
+- Keep English unprefixed and Spanish under `/es/`. For page changes, check both routes, the language switcher, canonical URLs and alternate links.
+- Update shared profile facts in `src/data/profile.ts` and interface copy in `src/i18n/ui.ts`. When identity, work or projects change, reconcile `public/llms.txt` and structured data in `src/layouts/BaseLayout.astro` with the approved facts.
+- Keep public copy concise and personal. Preserve the site's lowercase voice without changing proper names or technical identifiers.
 
-- **Core vibe:** Warm minimalist paper (light mode) + **Kindle / warm sepia charcoal** (dark mode, default) + **quiet terminal / keyboard-first** precision.
-- **Personal taste context (subtle atmosphere only — NO literal gaming graphics or clichés):**
-  - Books, fantasy (Lord of the Rings), pixel art (Terraria, Children of Morta) → translated into warm paper/ink tones, editorial serif typography, and tiny `12–14px` crisp-edge pixel SVG micro-details (`shape-rendering="crispEdges"`).
-  - Terminal & keyboard-first workflow (Neovim, GlazeWM, Herdr, mechanical keyboards) → real keyboard shortcuts (`⌘K`, `/`, `1`–`5`, `t`, `l`, `c`) and clean `<kbd>` hints.
-  - Engineering taste inspired by Anomaly (`opencode`, `blood`, `hex`) → quiet, sharp, deliberate, zero marketing fluff.
-- **Design references & what each contributes:**
-  - `https://funinkina.com/` (primary): `660px` reading measure, warm palette (no `#000`/`#fff`), `Literata` serif + mono, Option A floating bottom section index (no heavy top navbar), calm lowercase copy, live local clock, expandable `work` rows, year-grouped `writing`, footer `colophon`.
-  - `https://antfu.me/`: inline editorial pills with tiny icons inside bio prose.
-  - `https://ui.8starlabs.com/docs/components/heatmap`: CSS Grid + `<div>` contribution heatmap, **intentionally WITHOUT tooltips** (keep `aria-label` for accessibility). Soft, calm, smooth GitHub green scale.
-  - `https://ratneshc.com/`: subtle architectural corner brackets (`.bracket-frame`) on featured project cards.
+## Design and interaction
 
-## Stack & Constraints
+- Preserve the warm paper and charcoal palettes shared with the CV. Use the tokens in `src/styles/global.css` and the existing Inter and Geist Mono fonts.
+- Keep the narrow reading layout, floating desktop index and mobile drawer. Use crisp pixel details as accents, not as the main visual language.
+- Keep the activity grid free of tooltips; preserve accessible dates and counts.
+- For shortcut changes, keep the command palette, help text and visible hints in sync in both languages. Test after client-side navigation and ensure typing in a field does not trigger page actions.
+- Prefer the shared page components over separate implementations per locale. Keep single-use logic inline unless extraction clarifies a complex boundary.
 
-- **Framework:** Astro 5 (`output: 'static'`) + Tailwind CSS v4 (`@tailwindcss/vite`) + TypeScript.
-- **Deploy:** Static site on **Cloudflare Pages/Workers** (always).
-- **Fonts:** `@fontsource-variable/literata` (prose/headings) + `@fontsource/dm-mono` (metadata, dates, tags, `<kbd>`).
-- **Transitions:** Native View Transitions (`@view-transition { navigation: auto; }` + Astro `<ClientRouter />`).
-- **i18n:** English default (`/`) + Spanish (`/es/`), mirroring `cv.ingcapadev.com`.
-- **Design tokens:** All colors, surfaces, borders, and heatmap levels live as Tailwind v4 `@theme inline` + CSS custom properties in `src/styles/global.css`.
+## Build and verification
 
-## Architecture & Key Files
-
-- `src/styles/global.css` — Tailwind v4 `@theme inline` design tokens (paper light / Kindle dark / calm GitHub green heatmap), subtle grain overlay, `.inline-pill`, `.bracket-frame`, `.live-dot`.
-- `src/layouts/BaseLayout.astro` — Fonts, SEO/hreflang, `<ClientRouter />`, flash-free theme script.
-- `src/data/profile.ts` — Bilingual (`en`/`es`) profile, `work` (`Voltz`, `Nutriflex`, `Luthor Solutions`), and `projects`.
-- `src/lib/github.ts` — Build-time GitHub contributions loader (`GITHUB_TOKEN` GraphQL -> public API -> deterministic calm fallback).
-- `src/lib/rss.ts` — Build-time RSS/Atom loader for `blog.ingcapadev.com` (optional `BLOG_RSS_URL` env var).
-- `src/components/HomePage.astro` — Composes `TopAtmosphere`, `IntroSection`, `WorkSection`, `ActivityHeatmap`, `ProjectsSection`, `WritingSection`, `Footer`, `BottomIndex`, `CommandPalette`.
-- `src/pages/index.astro` & `src/pages/es/index.astro` — Bilingual routes.
-
-## Current State & Next Steps
-
-- Initial scaffold, design tokens, all sections, heatmap (without tooltips), RSS loader, bottom floating index, and keyboard command palette are implemented and passing `bun run build` (`astro check && astro build`) with 0 errors/warnings.
-- **Pending refinements:**
-  1. Visual review in browser (`bun run dev`) across desktop & mobile, dark (Kindle) & light (paper).
-  2. Update `Nutriflex` and latest `Voltz` details in `src/data/profile.ts` using latest LinkedIn info and Nutriflex landing details.
-  3. Confirm exact RSS feed URL from `blog.ingcapadev.com` and wire `GITHUB_TOKEN` in Cloudflare Pages build settings.
-  4. Migrate current `minimalist-resume` deployment to `cv.ingcapadev.com` and point `ingcapadev.com` to this repo.
+- Use Bun with `bun.lock` and base changes on `origin/main`. During iteration, use `bun run check` for diagnostics and `bun run dev` for affected interactions.
+- Keep Cloudflare Pages output static. Fetch contributions and writing at build time; keep credentials out of browser code. See `.env.example` for build variables. The deploy hook belongs in GitHub Actions secrets.
+- For feed changes, verify actual content and failure states in the generated pages. A successful build alone does not prove either upstream returned data.
+- Before a site PR, run `bun run build` once. Use `bun run preview` to verify affected pages against `dist/`, including both languages, both themes and desktop/mobile layouts for visual changes.
+- For README screenshots, capture the deployed site after the relevant changes are live. Store optimized WebP files in `docs/images/`, not in the site's public assets.
