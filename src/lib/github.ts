@@ -13,18 +13,97 @@ export interface HeatmapMonthLabel {
   weekIndex: number;
 }
 
+export interface ActivitySnapshotEntry {
+  date: string;
+  count: number;
+}
+
+export interface ActivitySnapshot {
+  updatedAt: string;
+  entries: ActivitySnapshotEntry[];
+}
+
+export type ActivitySource = 'github' | 'backup';
+
+export interface LoadedActivitySnapshot {
+  snapshot: ActivitySnapshot;
+  source: ActivitySource;
+}
+
 export interface ContributionHeatmapData {
   days: HeatmapDay[];
   months: HeatmapMonthLabel[];
   total: number;
   weeksCount: number;
-  source: 'github' | 'fallback';
+  source: ActivitySource;
+  updatedAt: string;
 }
 
 const MONTHS: Record<Lang, string[]> = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   es: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
 };
+
+const BACKUP_SNAPSHOT_URL = 'https://ingcapadev.com/activity-snapshot.json';
+const REQUEST_TIMEOUT_MS = 6000;
+const BACKUP_TIMEOUT_MS = 3000;
+const MAX_SNAPSHOT_ENTRIES = 400;
+
+const snapshotCache = new Map<string, Promise<LoadedActivitySnapshot | null>>();
+
+function isValidIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function parseEntries(value: unknown): ActivitySnapshotEntry[] | null {
+  if (!Array.isArray(value) || value.length === 0) return null;
+
+  const entries: ActivitySnapshotEntry[] = [];
+  for (const item of value) {
+    if (typeof item !== 'object' || item === null || Array.isArray(item)) return null;
+    const { date, count } = item as Record<string, unknown>;
+    if (typeof date !== 'string' || !isValidIsoDate(date)) return null;
+    if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) return null;
+    entries.push({ date, count });
+  }
+
+  entries.sort((a, b) => a.date.localeCompare(b.date));
+  if (entries.some((entry, index) => index > 0 && entry.date === entries[index - 1].date)) {
+    return null;
+  }
+  return entries;
+}
+
+function hasConsecutiveDates(entries: ActivitySnapshotEntry[]): boolean {
+  for (let i = 1; i < entries.length; i++) {
+    const previous = new Date(`${entries[i - 1].date}T00:00:00Z`).getTime();
+    const current = new Date(`${entries[i].date}T00:00:00Z`).getTime();
+    if (current - previous !== 86400000) return false;
+  }
+  return true;
+}
+
+function parseSnapshot(value: unknown): ActivitySnapshot | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+
+  const { updatedAt, entries } = value as Record<string, unknown>;
+  if (
+    typeof updatedAt !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(updatedAt)
+  ) {
+    return null;
+  }
+  const updatedDate = new Date(updatedAt);
+  if (Number.isNaN(updatedDate.getTime()) || updatedDate.toISOString() !== updatedAt) return null;
+
+  const parsedEntries = parseEntries(entries);
+  if (!parsedEntries || parsedEntries.length > MAX_SNAPSHOT_ENTRIES) return null;
+  if (!hasConsecutiveDates(parsedEntries)) return null;
+
+  return { updatedAt, entries: parsedEntries };
+}
 
 function toLevel(count: number, max: number): 0 | 1 | 2 | 3 | 4 {
   if (count <= 0) return 0;
@@ -39,7 +118,8 @@ function toLevel(count: number, max: number): 0 | 1 | 2 | 3 | 4 {
 function buildGrid(
   rawEntries: Array<{ date: string; count: number }>,
   lang: Lang,
-  source: 'github' | 'fallback',
+  source: ActivitySource,
+  updatedAt: string,
 ): ContributionHeatmapData {
   const max = rawEntries.reduce((m, d) => (d.count > m ? d.count : m), 0);
   const total = rawEntries.reduce((sum, d) => sum + d.count, 0);
@@ -94,150 +174,184 @@ function buildGrid(
     total,
     weeksCount,
     source,
+    updatedAt,
   };
 }
 
-/** Deterministic calm fallback for offline/local builds without GITHUB_TOKEN */
-function generateCalmFallback(weeks = 26): Array<{ date: string; count: number }> {
-  const today = new Date();
-  today.setUTCHours(0, 0, 0, 0);
-  const totalDays = weeks * 7 + today.getUTCDay() + 1;
-  const start = new Date(today);
-  start.setUTCDate(today.getUTCDate() - (totalDays - 1));
-
-  const entries: Array<{ date: string; count: number }> = [];
-  for (let i = 0; i < totalDays; i++) {
-    const d = new Date(start);
-    d.setUTCDate(start.getUTCDate() + i);
-    const iso = d.toISOString().slice(0, 10);
-    // Deterministic hash from date string so SSR/static output is stable
-    let h = 2166136261;
-    for (let c = 0; c < iso.length; c++) {
-      h ^= iso.charCodeAt(c);
-      h = Math.imul(h, 16777619);
-    }
-    const n = (h >>> 0) % 100;
-    const isWeekend = d.getUTCDay() === 0 || d.getUTCDay() === 6;
-    const count = isWeekend
-      ? n < 55
-        ? 0
-        : n < 82
-          ? 2
-          : 5
-      : n < 24
-        ? 0
-        : n < 52
-          ? 2
-          : n < 78
-            ? 5
-            : n < 92
-              ? 9
-              : 14;
-    entries.push({ date: iso, count });
+async function fetchJson(
+  url: string,
+  init: RequestInit | undefined,
+  timeoutMs: number,
+): Promise<unknown | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...init, signal: controller.signal });
+    if (!res.ok) return null;
+    return (await res.json()) as unknown;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
   }
-  return entries;
 }
 
-export async function fetchGithubHeatmap(
+async function fetchGithubGraphqlSnapshot(
   username: string,
-  lang: Lang,
-  weeks = 26,
-): Promise<ContributionHeatmapData> {
-  const token = import.meta.env.GITHUB_TOKEN as string | undefined;
+  weeks: number,
+  token: string,
+): Promise<ActivitySnapshot | null> {
+  const to = new Date();
+  const from = new Date(to);
+  from.setUTCDate(to.getUTCDate() - weeks * 7);
 
-  // 1. Official GitHub GraphQL API when GITHUB_TOKEN is provided (recommended in Cloudflare Pages)
-  if (token) {
-    try {
-      const to = new Date();
-      const from = new Date(to);
-      from.setUTCDate(to.getUTCDate() - weeks * 7);
-
-      const query = `
-        query($login: String!, $from: DateTime!, $to: DateTime!) {
-          user(login: $login) {
-            contributionsCollection(from: $from, to: $to) {
-              contributionCalendar {
-                weeks {
-                  contributionDays {
-                    date
-                    contributionCount
-                  }
-                }
+  const query = `
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            weeks {
+              contributionDays {
+                date
+                contributionCount
               }
             }
           }
         }
-      `;
+      }
+    }
+  `;
 
-      const res = await fetch('https://api.github.com/graphql', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-          'User-Agent': 'ingcapadev-personal-website',
+  const json = (await fetchJson(
+    'https://api.github.com/graphql',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'ingcapadev-personal-website',
+      },
+      body: JSON.stringify({
+        query,
+        variables: {
+          login: username,
+          from: from.toISOString(),
+          to: to.toISOString(),
         },
-        body: JSON.stringify({
-          query,
-          variables: {
-            login: username,
-            from: from.toISOString(),
-            to: to.toISOString(),
-          },
-        }),
-      });
-
-      if (res.ok) {
-        const json = (await res.json()) as {
-          data?: {
-            user?: {
-              contributionsCollection?: {
-                contributionCalendar?: {
-                  weeks?: Array<{
-                    contributionDays: Array<{ date: string; contributionCount: number }>;
-                  }>;
-                };
-              };
-            };
+      }),
+    },
+    REQUEST_TIMEOUT_MS,
+  )) as {
+    data?: {
+      user?: {
+        contributionsCollection?: {
+          contributionCalendar?: {
+            weeks?: Array<{
+              contributionDays?: Array<{ date?: unknown; contributionCount?: unknown }>;
+            }>;
           };
         };
-
-        const rawWeeks =
-          json.data?.user?.contributionsCollection?.contributionCalendar?.weeks ?? [];
-        const flat = rawWeeks.flatMap((w) =>
-          w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount })),
-        );
-        if (flat.length > 0) {
-          return buildGrid(flat, lang, 'github');
-        }
-      }
-    } catch {
-      // Fall through to public API / fallback
-    }
-  }
-
-  // 2. Public contributions endpoint fallback (no token needed, 4s timeout)
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
-    const res = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
-      { signal: controller.signal },
-    );
-    clearTimeout(timeout);
-
-    if (res.ok) {
-      const data = (await res.json()) as {
-        contributions?: Array<{ date: string; count: number }>;
       };
-      if (data.contributions && data.contributions.length > 0) {
-        const sliceCount = weeks * 7 + 7;
-        const recent = data.contributions.slice(-sliceCount);
-        return buildGrid(recent, lang, 'github');
-      }
+    };
+  } | null;
+
+  const rawWeeks = json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
+  if (!Array.isArray(rawWeeks)) return null;
+
+  const rawEntries = rawWeeks.flatMap((week) =>
+    Array.isArray(week?.contributionDays)
+      ? week.contributionDays.map((day) => ({
+          date: day?.date,
+          count: day?.contributionCount,
+        }))
+      : [],
+  );
+
+  const entries = parseEntries(rawEntries);
+  if (!entries) return null;
+
+  return { updatedAt: new Date().toISOString(), entries };
+}
+
+async function fetchPublicApiSnapshot(
+  username: string,
+  weeks: number,
+): Promise<ActivitySnapshot | null> {
+  const json = (await fetchJson(
+    `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
+    undefined,
+    REQUEST_TIMEOUT_MS,
+  )) as { contributions?: unknown } | null;
+
+  const entries = parseEntries(json?.contributions);
+  if (!entries) return null;
+
+  const sliceCount = weeks * 7 + 7;
+  return {
+    updatedAt: new Date().toISOString(),
+    entries: entries.slice(-sliceCount),
+  };
+}
+
+async function fetchBackupSnapshot(): Promise<ActivitySnapshot | null> {
+  const json = await fetchJson(
+    BACKUP_SNAPSHOT_URL,
+    { headers: { Accept: 'application/json' } },
+    BACKUP_TIMEOUT_MS,
+  );
+  if (json === null) return null;
+  return parseSnapshot(json);
+}
+
+async function loadActivitySnapshotUncached(
+  username: string,
+  weeks: number,
+): Promise<LoadedActivitySnapshot | null> {
+  const token = import.meta.env.GITHUB_TOKEN as string | undefined;
+
+  if (token) {
+    const graphqlSnapshot = await fetchGithubGraphqlSnapshot(username, weeks, token);
+    if (graphqlSnapshot) {
+      return { snapshot: graphqlSnapshot, source: 'github' };
     }
-  } catch {
-    // Fall through to calm deterministic fallback
   }
 
-  return buildGrid(generateCalmFallback(weeks), lang, 'fallback');
+  const publicApiSnapshot = await fetchPublicApiSnapshot(username, weeks);
+  if (publicApiSnapshot) {
+    return { snapshot: publicApiSnapshot, source: 'github' };
+  }
+
+  const backupSnapshot = await fetchBackupSnapshot();
+  if (backupSnapshot) {
+    return { snapshot: backupSnapshot, source: 'backup' };
+  }
+
+  return null;
+}
+
+export function loadActivitySnapshot(
+  username = 'ingcapadev',
+  weeks = 26,
+): Promise<LoadedActivitySnapshot | null> {
+  if (import.meta.env.DEV) {
+    return loadActivitySnapshotUncached(username, weeks);
+  }
+
+  const key = `${username}:${weeks}`;
+  const cached = snapshotCache.get(key);
+  if (cached) return cached;
+
+  const pending = loadActivitySnapshotUncached(username, weeks);
+  snapshotCache.set(key, pending);
+  return pending;
+}
+
+export async function loadActivityHeatmap(
+  username: string,
+  lang: Lang,
+  weeks = 26,
+): Promise<ContributionHeatmapData | null> {
+  const loaded = await loadActivitySnapshot(username, weeks);
+  if (!loaded) return null;
+  return buildGrid(loaded.snapshot.entries, lang, loaded.source, loaded.snapshot.updatedAt);
 }
